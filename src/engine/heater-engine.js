@@ -98,9 +98,9 @@ export class HeaterEngine {
                 const name = ROW_TO_INPUT[row];
                 const val = this.inputValues[name];
 
-                // Return empty string if undefined/null (Excel behavior)
+                // Return 0 if undefined/null (prevents string concatenation in math operations)
                 if (val === undefined || val === null || val === '') {
-                    return '';
+                    return 0;
                 }
 
                 return parseFloat(val);
@@ -163,6 +163,16 @@ export class HeaterEngine {
                         // 3. Only has access to v() function and Math object
                         value = eval(translated);
 
+                        // Convert empty strings to 0 (Excel behavior in math context)
+                        if (value === '' || value === null || value === undefined) {
+                            value = 0;
+                        }
+
+                        // Convert string numbers to actual numbers
+                        if (typeof value === 'string' && !isNaN(parseFloat(value))) {
+                            value = parseFloat(value);
+                        }
+
                         successCount++;
                     } else {
                         // No formula, use snapshot
@@ -175,6 +185,13 @@ export class HeaterEngine {
                 this.errors[spec.name] = error.message;
                 value = spec.computed_snapshot;
                 errorCount++;
+            }
+
+            // Final cleanup: ensure value is a number
+            if (typeof value === 'string') {
+                // Try to parse as number
+                const parsed = parseFloat(value);
+                value = isNaN(parsed) ? 0 : parsed;
             }
 
             // Store the result

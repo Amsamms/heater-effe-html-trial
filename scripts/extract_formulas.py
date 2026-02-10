@@ -38,7 +38,9 @@ def convert_to_js():
         print(f"        section: {escape_js_string(spec.section)},")
         print(f"        row: {spec.row},")
         print(f"        excel_formula: {escape_js_string(spec.excel_formula)},")
-        print(f"        computed_snapshot: {spec.computed_snapshot}")
+        # Handle None properly for JavaScript
+        snapshot_value = 'null' if spec.computed_snapshot is None else spec.computed_snapshot
+        print(f"        computed_snapshot: {snapshot_value}")
         print(f"    }}{comma}")
 
     print("];")

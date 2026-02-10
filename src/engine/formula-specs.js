@@ -3406,7 +3406,7 @@ export const OUTPUT_SPECS = [
         section: "Fuel data",
         row: 508,
         excel_formula: "=C270/1000",
-        computed_snapshot: None
+        computed_snapshot: null
     },
     {
         name: "ghg_Ton CO2/Nm3 Fuel",
@@ -3415,7 +3415,7 @@ export const OUTPUT_SPECS = [
         section: "Fuel data",
         row: 509,
         excel_formula: "=C508*C464/22.414",
-        computed_snapshot: None
+        computed_snapshot: null
     },
     {
         name: "ghg_Ton CO2/Gcal Fuel",
@@ -3424,7 +3424,7 @@ export const OUTPUT_SPECS = [
         section: "Fuel data",
         row: 510,
         excel_formula: "=C508*1000000/C190",
-        computed_snapshot: None
+        computed_snapshot: null
     },
     {
         name: "ghg_Ton CO2/h",
@@ -3433,7 +3433,7 @@ export const OUTPUT_SPECS = [
         section: "Fuel data",
         row: 511,
         excel_formula: "=C508*C419",
-        computed_snapshot: None
+        computed_snapshot: null
     },
     {
         name: "h2o",

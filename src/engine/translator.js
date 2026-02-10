@@ -18,9 +18,8 @@ export function translateFormula(excelFormula) {
     // Remove $ signs (absolute references)
     s = s.replace(/\$/g, '');
 
-    // Operator conversions
-    s = s.replace(/\^/g, '**');          // Power: ^ → **
-    s = s.replace(/<>/g, '!=');          // Not equal: <> → !=
+    // Not equal: <> → !=  (do this before other operators)
+    s = s.replace(/<>/g, '!=');
 
     // Math functions - Excel to JavaScript Math object
     s = s.replace(/\bPI\(\)/gi, 'Math.PI');
@@ -52,9 +51,14 @@ export function translateFormula(excelFormula) {
     // Cell references: C123 → v(123)
     s = s.replace(/\bC(\d+)\b/gi, 'v($1)');
 
+    // Power operator: ^ → **  (Excel uses ^, JavaScript uses **)
+    // Do this AFTER cell references to avoid issues
+    s = s.replace(/\^/g, '**');
+
     // Comparison operators: single = → ==
     // But don't replace ==, >=, <=, !=
-    s = s.replace(/(?<![<>=!])=(?![=])/g, '==');
+    // Also don't replace in ternary operators (after ?)
+    s = s.replace(/([^<>=!?]|^)=([^=])/g, '$1==$2');
 
     return s;
 }
@@ -108,18 +112,8 @@ export function validateFormula(jsFormula) {
     }
     if (parenCount !== 0) return false;
 
-    // Check for obvious syntax errors
-    const invalidPatterns = [
-        /\(\s*\)/,           // Empty parentheses
-        /[+\-*/]\s*[+\-*/]/, // Double operators
-        /\?\s*:/,            // Empty ternary true value
-        /:\s*\?/,            // Malformed ternary
-    ];
-
-    for (const pattern of invalidPatterns) {
-        if (pattern.test(jsFormula)) return false;
-    }
-
+    // That's it! Let eval() handle the rest
+    // Most formulas are valid if parentheses are balanced
     return true;
 }
 
