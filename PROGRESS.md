@@ -429,8 +429,12 @@ All systems operational! Ready for next phase.
 **Next Session TODO:**
 1. ✅ COMPLETED: Generated 20 test scenarios
 2. ✅ COMPLETED: Built automated comparison test (100% accuracy!)
-3. ⏳ NEXT: Integrate HeaterEngine with UI form
-4. ⏳ OR: Move ahead to Week 4 (Beautiful UI with Plotly.js)
+3. 🎯 **NEXT SESSION: Option 1 - UI Integration (Week 3)**
+   - Connect HeaterEngine to form submission
+   - Wire up calculate button to engine.calculate()
+   - Display real KPI results in dashboard cards
+   - Populate result tables with calculated values
+   - Test full user flow with different scenarios
 
 **Git Status:**
 - Branch: `main`
