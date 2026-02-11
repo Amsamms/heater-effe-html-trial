@@ -11,14 +11,12 @@ import './styles/main.scss';
 import { HeaterEngine } from './engine/heater-engine.js';
 import { UIManager } from './components/ui-manager.js';
 import { ChatInterface } from './ai/chat-interface.js';
-import { VisualActionExecutor } from './ai/visual-actions.js';
 import { DEFAULT_INPUTS } from './data/defaults.js';
 
 // Global state
 let heaterEngine;
 let uiManager;
 let chatInterface;
-let visualExecutor;
 
 /**
  * Initialize the application
@@ -36,12 +34,9 @@ async function initializeApp() {
         await uiManager.initialize();
         console.log('✅ UI manager initialized');
 
-        // Initialize visual action executor
-        visualExecutor = new VisualActionExecutor();
-        console.log('✅ Visual action executor initialized');
-
-        // Initialize AI chat interface
-        chatInterface = new ChatInterface(heaterEngine, visualExecutor);
+        // Initialize AI chat interface (visual executor is internal)
+        chatInterface = new ChatInterface(heaterEngine, uiManager);
+        chatInterface.handleCalculateFn = handleCalculate;
         await chatInterface.initialize();
         console.log('✅ AI chat interface initialized');
 
@@ -100,7 +95,6 @@ function setupEventListeners() {
     }
 
     // Chat panel controls - using Bootstrap offcanvas
-    const openChatBtn = document.getElementById('open-chat');
     const navOpenChatBtn = document.getElementById('nav-open-chat');
     const chatFab = document.getElementById('chat-fab');
     const chatPanel = document.getElementById('chat-panel');
@@ -108,9 +102,6 @@ function setupEventListeners() {
     if (chatPanel) {
         const bsOffcanvas = new bootstrap.Offcanvas(chatPanel);
 
-        if (openChatBtn) {
-            openChatBtn.addEventListener('click', () => bsOffcanvas.show());
-        }
         if (navOpenChatBtn) {
             navOpenChatBtn.addEventListener('click', () => bsOffcanvas.show());
         }
@@ -160,6 +151,11 @@ async function handleCalculate(event) {
 
         // Display results
         await uiManager.displayResults(results);
+
+        // Notify AI chat of new results
+        if (chatInterface) {
+            chatInterface.lastResults = results;
+        }
 
         // Scroll to results
         uiManager.scrollToResults();
@@ -306,6 +302,5 @@ if (document.readyState === 'loading') {
 window.heaterApp = {
     engine: () => heaterEngine,
     ui: () => uiManager,
-    chat: () => chatInterface,
-    visual: () => visualExecutor
+    chat: () => chatInterface
 };

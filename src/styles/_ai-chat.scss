@@ -1,0 +1,298 @@
+// ==========================================
+// AI Chat Styles
+// Covers: typing indicator, quick chips, insight cards,
+// message refinements, markdown, AI cursor trail
+// ==========================================
+
+// ---------- Typing Indicator ----------
+.typing-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 14px;
+
+    span {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: $text-muted;
+        animation: typingDot 1.4s infinite;
+
+        &:nth-child(2) { animation-delay: 0.2s; }
+        &:nth-child(3) { animation-delay: 0.4s; }
+    }
+}
+
+@keyframes typingDot {
+    0%, 60%, 100% {
+        opacity: 0.3;
+        transform: translateY(0);
+    }
+    30% {
+        opacity: 1;
+        transform: translateY(-4px);
+    }
+}
+
+// ---------- Quick Action Chips ----------
+.quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 0;
+}
+
+.quick-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    border: 1px solid rgba($fire-primary, 0.3);
+    background: rgba($fire-primary, 0.05);
+    color: $fire-glow;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+
+    i {
+        font-size: 0.85rem;
+    }
+
+    &:hover {
+        background: linear-gradient(135deg, rgba($fire-primary, 0.2), rgba($fire-secondary, 0.15));
+        border-color: $fire-primary;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba($fire-primary, 0.2);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+// ---------- Insight Cards ----------
+.insight-card {
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 8px 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    border-left: 3px solid;
+
+    .insight-header {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 600;
+        margin-bottom: 6px;
+        font-size: 0.85rem;
+
+        i {
+            font-size: 1rem;
+        }
+    }
+
+    &.insight-tip {
+        background: rgba(102, 187, 106, 0.08);
+        border-left-color: #66bb6a;
+        color: #a5d6a7;
+
+        .insight-header i { color: #66bb6a; }
+    }
+
+    &.insight-warning {
+        background: rgba($fire-primary, 0.08);
+        border-left-color: $fire-primary;
+        color: $fire-light;
+
+        .insight-header i { color: $fire-primary; }
+    }
+
+    &.insight-info {
+        background: rgba(79, 195, 247, 0.08);
+        border-left-color: #4fc3f7;
+        color: #b3e5fc;
+
+        .insight-header i { color: #4fc3f7; }
+    }
+
+    &.insight-benchmark {
+        background: rgba(149, 117, 205, 0.08);
+        border-left-color: #9575cd;
+        color: #d1c4e9;
+
+        .insight-header i { color: #9575cd; }
+    }
+}
+
+// ---------- AI Message Markdown ----------
+.chat-bubble {
+    // Markdown code blocks
+    code {
+        background: rgba(255, 255, 255, 0.08);
+        padding: 1px 5px;
+        border-radius: 4px;
+        font-size: 0.82rem;
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+    pre {
+        background: rgba(0, 0, 0, 0.25);
+        padding: 10px;
+        border-radius: 8px;
+        overflow-x: auto;
+        margin: 8px 0;
+
+        code {
+            background: none;
+            padding: 0;
+        }
+    }
+
+    // Bold
+    strong {
+        color: $fire-glow;
+        font-weight: 600;
+    }
+
+    // Lists inside AI messages
+    ol {
+        margin-left: 1.25rem;
+        margin-bottom: 0.5rem;
+        font-size: 0.82rem;
+    }
+
+    // Tables (for comparison results)
+    table {
+        width: 100%;
+        font-size: 0.8rem;
+        margin: 8px 0;
+
+        th, td {
+            padding: 4px 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        th {
+            color: $text-muted;
+            font-weight: 600;
+            text-align: left;
+        }
+    }
+}
+
+// User message should not apply fire-glow to strong
+.chat-message.user-message .chat-bubble strong {
+    color: white;
+}
+
+// ---------- Error Message Styling ----------
+.chat-message.error-message .chat-bubble {
+    background: rgba(239, 83, 80, 0.1);
+    border: 1px solid rgba(239, 83, 80, 0.25);
+    color: #ef9a9a;
+}
+
+// ---------- AI Cursor Trail Effect ----------
+.ai-cursor {
+    &::after {
+        content: '';
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba($fire-primary, 0.4) 0%, transparent 70%);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        animation: cursorGlow 1.5s ease-in-out infinite;
+    }
+}
+
+@keyframes cursorGlow {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+    50% { transform: translate(-50%, -50%) scale(1.8); opacity: 0.2; }
+}
+
+// ---------- AI Field Highlighting (enhanced) ----------
+.ai-highlighting {
+    animation: aiHighlightPulse 0.6s ease-in-out !important;
+    box-shadow: 0 0 15px rgba($fire-primary, 0.5), 0 0 30px rgba($fire-primary, 0.2) !important;
+    border-color: $fire-primary !important;
+    background-color: rgba($fire-primary, 0.08) !important;
+}
+
+@keyframes aiHighlightPulse {
+    0% { box-shadow: 0 0 5px rgba($fire-primary, 0.3); }
+    50% { box-shadow: 0 0 20px rgba($fire-primary, 0.6), 0 0 40px rgba($fire-primary, 0.2); }
+    100% { box-shadow: 0 0 15px rgba($fire-primary, 0.5); }
+}
+
+.ai-filled {
+    animation: aiFilledFlash 0.4s ease-out !important;
+}
+
+@keyframes aiFilledFlash {
+    0% { background-color: rgba(102, 187, 106, 0.25); box-shadow: 0 0 15px rgba(102, 187, 106, 0.3); }
+    100% { background-color: transparent; box-shadow: none; }
+}
+
+// ---------- EPROM Logo in Chat Header ----------
+.eprom-chat-logo {
+    height: 28px;
+    width: auto;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+
+    &:hover {
+        transform: scale(1.05);
+    }
+
+    &:active {
+        transform: scale(0.95);
+    }
+}
+
+// ---------- Secret Model Selector ----------
+.model-selector-hidden {
+    display: none;
+    padding: 4px 0;
+
+    &.visible {
+        display: block;
+        animation: fadeSlideIn 0.3s ease;
+    }
+
+    select {
+        font-size: 0.75rem;
+        padding: 2px 6px;
+        background: $bg-dark-3;
+        border: 1px solid rgba($fire-primary, 0.3);
+        color: $fire-glow;
+        border-radius: 6px;
+
+        &:focus {
+            border-color: $fire-primary;
+            outline: none;
+        }
+    }
+}
+
+@keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+// ---------- Chat Panel Refinements ----------
+#chat-panel {
+    .offcanvas-header {
+        background: $bg-dark-2;
+    }
+
+    .offcanvas-body {
+        background: $bg-dark-1;
+    }
+}

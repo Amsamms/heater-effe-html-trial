@@ -82,7 +82,7 @@
     <aside class="sidebar-wrapper" data-simplebar="true">
         <div class="sidebar-header">
             <div class="logo-icon">
-                <i class="fas fa-fire-flame-curved" style="font-size: 1.8rem; color: #ff6b35;"></i>
+                <i class="material-icons-outlined" style="font-size: 2rem; color: #ff6f00;">local_fire_department</i>
             </div>
             <div class="logo-name flex-grow-1">
                 <h5 class="mb-0">HeaterCalc</h5>
@@ -96,69 +96,34 @@
             <ul class="metismenu" id="sidenav">
                 <li class="menu-label">Input Parameters</li>
                 <li>
-                    <a href="javascript:;" class="has-arrow">
+                    <a href="javascript:;" onclick="scrollToSection('section-operation')">
                         <div class="parent-icon"><i class="material-icons-outlined">speed</i></div>
                         <div class="menu-title">Operation Data</div>
                     </a>
-                    <ul>
-                        <li>
-                            <a href="javascript:;" onclick="scrollToSection('section-operation')">
-                                <i class="material-icons-outlined">arrow_right</i>View / Edit
-                            </a>
-                        </li>
-                    </ul>
                 </li>
                 <li>
-                    <a href="javascript:;" class="has-arrow">
+                    <a href="javascript:;" onclick="scrollToSection('section-fuel')">
                         <div class="parent-icon"><i class="material-icons-outlined">science</i></div>
                         <div class="menu-title">Fuel Gas Composition</div>
                     </a>
-                    <ul>
-                        <li>
-                            <a href="javascript:;" onclick="scrollToSection('section-fuel')">
-                                <i class="material-icons-outlined">arrow_right</i>View / Edit
-                            </a>
-                        </li>
-                    </ul>
                 </li>
                 <li>
-                    <a href="javascript:;" class="has-arrow">
+                    <a href="javascript:;" onclick="scrollToSection('section-trends')">
                         <div class="parent-icon"><i class="material-icons-outlined">trending_up</i></div>
                         <div class="menu-title">Trends</div>
                     </a>
-                    <ul>
-                        <li>
-                            <a href="javascript:;" onclick="scrollToSection('section-trends')">
-                                <i class="material-icons-outlined">arrow_right</i>View / Edit
-                            </a>
-                        </li>
-                    </ul>
                 </li>
                 <li>
-                    <a href="javascript:;" class="has-arrow">
+                    <a href="javascript:;" onclick="scrollToSection('section-cems')">
                         <div class="parent-icon"><i class="material-icons-outlined">air</i></div>
                         <div class="menu-title">CEMS</div>
                     </a>
-                    <ul>
-                        <li>
-                            <a href="javascript:;" onclick="scrollToSection('section-cems')">
-                                <i class="material-icons-outlined">arrow_right</i>View / Edit
-                            </a>
-                        </li>
-                    </ul>
                 </li>
                 <li>
-                    <a href="javascript:;" class="has-arrow">
+                    <a href="javascript:;" onclick="scrollToSection('section-constants')">
                         <div class="parent-icon"><i class="material-icons-outlined">settings</i></div>
                         <div class="menu-title">Constants</div>
                     </a>
-                    <ul>
-                        <li>
-                            <a href="javascript:;" onclick="scrollToSection('section-constants')">
-                                <i class="material-icons-outlined">arrow_right</i>View / Edit
-                            </a>
-                        </li>
-                    </ul>
                 </li>
                 <li class="menu-label">Results</li>
                 <li>
@@ -181,7 +146,7 @@
                 </li>
                 <li class="menu-label">Tools</li>
                 <li>
-                    <a href="javascript:;" id="open-chat">
+                    <a href="javascript:;" id="open-chat" onclick="toggleChatPanel()">
                         <div class="parent-icon"><i class="material-icons-outlined">smart_toy</i></div>
                         <div class="menu-title">AI Assistant</div>
                     </a>
@@ -199,10 +164,10 @@
                 <a href="javascript:;"><i class="material-icons-outlined">menu</i></a>
             </div>
             <div class="d-flex align-items-center gap-3 header-fire-brand flex-grow-1">
-                <i class="fas fa-fire-flame-curved fire-header-icon"></i>
+                <img src="/assets/images/eprom-logo.gif" alt="EPROM" style="height: 32px; max-width: 100px; object-fit: contain;">
                 <div>
                     <h6 class="mb-0 fw-bold fire-title">Heater Efficiency Calculator</h6>
-                    <small class="fire-subtitle">Industrial Performance Monitoring System</small>
+                    <small class="fire-subtitle">EPROM Engineering | Industrial Performance Monitoring</small>
                 </div>
             </div>
             <ul class="navbar-nav gap-1 nav-right-links align-items-center">
@@ -589,11 +554,20 @@
     <!--end overlay-->
 
     <!-- AI Chatbot Panel (Offcanvas) -->
-    <div class="offcanvas offcanvas-end" tabindex="-1" id="chat-panel" style="width: 420px;">
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="chat-panel" data-bs-scroll="true" data-bs-backdrop="false" style="width: 420px;">
         <div class="offcanvas-header border-bottom">
             <div class="d-flex align-items-center gap-2">
-                <i class="fas fa-robot text-warning"></i>
-                <h5 class="offcanvas-title mb-0 fw-bold">AI Assistant</h5>
+                <img id="eprom-chat-logo" class="eprom-chat-logo" src="/assets/images/eprom-logo.gif" alt="EPROM" height="28">
+                <div>
+                    <h6 class="offcanvas-title mb-0 fw-bold" style="font-size: 0.95rem;">EPROM AI Companion</h6>
+                    <div id="model-selector" class="model-selector-hidden">
+                        <select>
+                            <option value="claude-sonnet-4-5-20250929">Sonnet 4.5</option>
+                            <option value="claude-opus-4-6">Opus 4.6 (Premium)</option>
+                            <option value="claude-haiku-4-5-20251001">Haiku 4.5 (Economy)</option>
+                        </select>
+                    </div>
+                </div>
             </div>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close" id="close-chat"></button>
         </div>
@@ -602,17 +576,25 @@
                 <!-- Welcome message -->
                 <div class="chat-message ai-message d-flex gap-2 mb-3">
                     <div class="chat-avatar">
-                        <i class="fas fa-robot"></i>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="22" height="22">
+                            <defs>
+                                <linearGradient id="epBlue0" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#2196F3"/><stop offset="100%" style="stop-color:#1565C0"/></linearGradient>
+                                <linearGradient id="epGreen0" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#8CC63F"/><stop offset="100%" style="stop-color:#4CAF50"/></linearGradient>
+                            </defs>
+                            <path d="M13 6 C13 6 5 18 5 23 C5 27.4 8.6 31 13 31 C17.4 31 21 27.4 21 23 C21 18 13 6 13 6Z" fill="url(#epBlue0)"/>
+                            <path d="M24 8 C24 8 18 17 18 20.5 C18 23.8 20.7 26.5 24 26.5 C27.3 26.5 30 23.8 30 20.5 C30 17 24 8 24 8Z" fill="url(#epGreen0)"/>
+                        </svg>
                     </div>
                     <div class="chat-bubble">
-                        <p>Hello! I'm your AI assistant for heater efficiency calculations.</p>
+                        <p><strong>Welcome!</strong> I'm the EPROM AI Companion, your expert assistant for heater efficiency analysis.</p>
                         <p>I can help you:</p>
                         <ul>
-                            <li>Fill input parameters</li>
-                            <li>Explain results</li>
-                            <li>Suggest optimizations</li>
+                            <li><strong>Fill inputs visually</strong> &mdash; watch me type values into fields</li>
+                            <li><strong>Analyze data</strong> &mdash; compare, optimize, what-if scenarios</li>
+                            <li><strong>Explain results</strong> &mdash; engineering insights &amp; recommendations</li>
+                            <li><strong>Load presets</strong> &mdash; 7 predefined operating scenarios</li>
                         </ul>
-                        <p class="mb-0">Try: <em class="text-warning">"Set fuel flow to 850 and stack temp to 240"</em></p>
+                        <p class="mb-0">Try: <em class="text-warning">"Load the optimal scenario and calculate"</em></p>
                     </div>
                 </div>
             </div>
@@ -632,7 +614,7 @@
             <!-- Chat Input -->
             <div class="chat-input-area border-top p-3">
                 <div class="input-group">
-                    <input type="text" id="chat-input" class="form-control rounded-start-5" placeholder="Ask me anything..." autocomplete="off">
+                    <input type="text" id="chat-input" class="form-control rounded-start-5" placeholder="Ask me anything about heater efficiency..." autocomplete="off">
                     <button id="chat-send" class="btn fire-btn-primary rounded-end-5">
                         <i class="fas fa-paper-plane"></i>
                     </button>
@@ -643,7 +625,14 @@
 
     <!-- Floating Chat Button (mobile) -->
     <button id="chat-fab" class="chat-fab d-md-none">
-        <i class="fas fa-robot"></i>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="24" height="24">
+            <defs>
+                <linearGradient id="epBlueF" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#2196F3"/><stop offset="100%" style="stop-color:#1565C0"/></linearGradient>
+                <linearGradient id="epGreenF" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#8CC63F"/><stop offset="100%" style="stop-color:#4CAF50"/></linearGradient>
+            </defs>
+            <path d="M13 6 C13 6 5 18 5 23 C5 27.4 8.6 31 13 31 C17.4 31 21 27.4 21 23 C21 18 13 6 13 6Z" fill="url(#epBlueF)"/>
+            <path d="M24 8 C24 8 18 17 18 20.5 C18 23.8 20.7 26.5 24 26.5 C27.3 26.5 30 23.8 30 20.5 C30 17 24 8 24 8Z" fill="url(#epGreenF)"/>
+        </svg>
     </button>
 
     <!-- Page Footer -->
@@ -664,7 +653,32 @@
     <script>
         function scrollToSection(id) {
             const el = document.getElementById(id);
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (!el) return;
+
+            // Toggle collapse for input sections that have collapsible content
+            const collapse = el.querySelector('.collapse');
+            if (collapse && typeof bootstrap !== 'undefined') {
+                const bsCollapse = bootstrap.Collapse.getOrCreateInstance(collapse, { toggle: false });
+                if (collapse.classList.contains('show')) {
+                    bsCollapse.hide();
+                    return;
+                } else {
+                    bsCollapse.show();
+                }
+            }
+
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function toggleChatPanel() {
+            const panel = document.getElementById('chat-panel');
+            if (!panel || typeof bootstrap === 'undefined') return;
+            const offcanvas = bootstrap.Offcanvas.getOrCreateInstance(panel);
+            if (panel.classList.contains('show')) {
+                offcanvas.hide();
+            } else {
+                offcanvas.show();
+            }
         }
     </script>
 

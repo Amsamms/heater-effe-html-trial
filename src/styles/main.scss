@@ -614,7 +614,7 @@ $text-dim: #6e7681;
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: linear-gradient(135deg, $fire-primary, $fire-secondary);
+    background: rgba(255, 255, 255, 0.08);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -794,6 +794,11 @@ $text-dim: #6e7681;
         }
     }
 }
+
+// ==========================================
+// AI Chat (typing indicator, chips, insights, markdown)
+// ==========================================
+@import 'ai-chat';
 
 // ==========================================
 // Scrollbar customization

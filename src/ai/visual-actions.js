@@ -1,84 +1,204 @@
 /**
- * Visual Action Executor - AI animations for filling fields and clicking buttons
- * Placeholder - Will be implemented in Phase 3, Week 7
+ * Visual Action Executor
+ * Handles animated AI interactions: cursor movement, field typing, button clicking
+ * Uses the #ai-cursor element defined in index.html
  */
+
+import { INPUT_METADATA } from '../data/defaults.js';
+
+// Map field names to their containing collapse section IDs
+const FIELD_TO_COLLAPSE = {};
+for (const field of INPUT_METADATA) {
+    FIELD_TO_COLLAPSE[field.name] = `fields-${field.section}-collapse`;
+}
 
 export class VisualActionExecutor {
     constructor() {
         this.isExecuting = false;
+        this.abortController = null;
+        this.cursor = null;
+        this.typeSpeed = { min: 30, max: 60 };
     }
 
     /**
-     * Fill a field with visual typing animation
+     * Initialize cursor element reference
      */
-    async fillField(fieldId, value, delay = 500) {
-        console.log(`VisualActions: fillField(${fieldId}, ${value})`);
-
-        const input = document.getElementById(fieldId);
-        if (!input) return;
-
-        // TODO: Implement visual typing animation
-        // 1. Highlight field
-        // 2. Type character by character
-        // 3. Visual confirmation
-
-        input.value = value;
-        await this.wait(delay);
+    init() {
+        this.cursor = document.getElementById('ai-cursor');
     }
 
     /**
-     * Click a button with visual animation
+     * Abort any running visual sequence
      */
-    async clickButton(buttonId, delay = 300) {
-        console.log(`VisualActions: clickButton(${buttonId})`);
-
-        const button = document.getElementById(buttonId);
-        if (!button) return;
-
-        // TODO: Implement visual click animation
-        // 1. Cursor animation
-        // 2. Visual click effect
-        // 3. Actual click
-
-        button.click();
-        await this.wait(delay);
+    abort() {
+        if (this.abortController) {
+            this.abortController.abort();
+            this.abortController = null;
+        }
+        this.isExecuting = false;
+        this.hideCursor();
     }
 
     /**
-     * Animate cursor to target element
+     * Fill multiple fields with visual animation
+     * @param {Array<{name: string, value: number}>} fields
+     * @param {boolean} animate - Whether to animate (true) or instant fill (false)
      */
-    async animateCursor(targetElement) {
-        console.log('VisualActions: animateCursor');
-        // TODO: Implement cursor animation
-        await this.wait(500);
+    async fillFields(fields, animate = true) {
+        if (this.isExecuting) return;
+        this.isExecuting = true;
+        this.abortController = new AbortController();
+
+        try {
+            for (const { name, value } of fields) {
+                if (this.abortController.signal.aborted) break;
+
+                await this.ensureSectionExpanded(name);
+
+                const input = document.getElementById(name);
+                if (!input) {
+                    console.warn(`Field not found: ${name}`);
+                    continue;
+                }
+
+                if (animate) {
+                    await this.animateCursorTo(input);
+                    input.classList.add('ai-highlighting');
+                    await this.typeValue(input, value);
+                    input.classList.remove('ai-highlighting');
+                    input.classList.add('ai-filled');
+                    await this.wait(200);
+                    input.classList.remove('ai-filled');
+                } else {
+                    input.value = value;
+                    input.dispatchEvent(new Event('input', { bubbles: true }));
+                }
+            }
+        } finally {
+            this.isExecuting = false;
+            this.hideCursor();
+        }
     }
 
     /**
-     * Execute a sequence of actions
+     * Click the Calculate button with visual animation
      */
-    async executeActions(actions) {
-        console.log('VisualActions: Executing actions:', actions);
+    async clickCalculate() {
+        const btn = document.getElementById('calculate-btn');
+        if (!btn) return;
 
         this.isExecuting = true;
 
-        for (const action of actions) {
-            switch (action.type) {
-                case 'FILL_FIELD':
-                    await this.fillField(action.field, action.value, action.delay);
-                    break;
-                case 'CLICK_BUTTON':
-                    await this.clickButton(action.button, action.delay);
-                    break;
-            }
+        try {
+            await this.animateCursorTo(btn);
+            btn.classList.add('ai-clicking');
+            await this.wait(150);
+            btn.classList.remove('ai-clicking');
+            btn.click();
+            await this.wait(300);
+        } finally {
+            this.isExecuting = false;
+            this.hideCursor();
         }
-
-        this.isExecuting = false;
     }
 
     /**
-     * Utility: Wait for specified milliseconds
+     * Animate the AI cursor to a target element
+     * @param {HTMLElement} element
+     */
+    async animateCursorTo(element) {
+        if (!this.cursor) this.init();
+        if (!this.cursor) return;
+
+        const rect = element.getBoundingClientRect();
+        const targetX = rect.left + rect.width / 2;
+        const targetY = rect.top + rect.height / 2;
+
+        // Show cursor
+        this.cursor.style.display = 'block';
+        this.cursor.style.transition = 'left 0.5s cubic-bezier(0.4, 0, 0.2, 1), top 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+        this.cursor.style.left = `${targetX}px`;
+        this.cursor.style.top = `${targetY}px`;
+
+        // Ensure element is visible in viewport
+        element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        await this.wait(550);
+    }
+
+    /**
+     * Type a value character by character into an input
+     * @param {HTMLInputElement} input
+     * @param {number} value
+     */
+    async typeValue(input, value) {
+        const valueStr = String(value);
+        input.value = '';
+        input.focus();
+
+        for (const char of valueStr) {
+            if (this.abortController?.signal.aborted) break;
+            input.value += char;
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            const delay = this.typeSpeed.min + Math.random() * (this.typeSpeed.max - this.typeSpeed.min);
+            await this.wait(delay);
+        }
+
+        input.blur();
+    }
+
+    /**
+     * Ensure the Bootstrap collapse section containing a field is expanded
+     * @param {string} fieldName
+     */
+    async ensureSectionExpanded(fieldName) {
+        const collapseId = FIELD_TO_COLLAPSE[fieldName];
+        if (!collapseId) return;
+
+        const collapseEl = document.getElementById(collapseId);
+        if (!collapseEl) return;
+
+        if (!collapseEl.classList.contains('show')) {
+            const bsCollapse = bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false });
+            bsCollapse.show();
+            await this.wait(400);
+        }
+    }
+
+    /**
+     * Hide the AI cursor
+     */
+    hideCursor() {
+        if (!this.cursor) this.init();
+        if (this.cursor) {
+            this.cursor.style.display = 'none';
+        }
+    }
+
+    /**
+     * Scroll to a specific section
+     * @param {string} sectionId
+     */
+    scrollToSection(sectionId) {
+        const el = document.getElementById(sectionId);
+        if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    /**
+     * Wait for specified milliseconds (abort-aware)
+     * @param {number} ms
      */
     wait(ms) {
-        return new Promise(resolve => setTimeout(resolve, ms));
+        return new Promise((resolve, reject) => {
+            const timer = setTimeout(resolve, ms);
+            if (this.abortController) {
+                this.abortController.signal.addEventListener('abort', () => {
+                    clearTimeout(timer);
+                    resolve();
+                }, { once: true });
+            }
+        });
     }
 }

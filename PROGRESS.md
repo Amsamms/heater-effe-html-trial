@@ -4,9 +4,9 @@
 Transform the existing Streamlit heater efficiency calculator into a stunning showcase web application with AI chatbot assistant. This proof-of-concept will demonstrate how technical engineering tools can be elevated into impressive presentation-ready applications for stakeholders (including "prime minister worthy" demos).
 
 ## Current Status
-**Phase:** Phase 3 - Beautiful UI with Maxton Template
-**Week:** Week 5 - Fire Imagery & Professional Effects
-**Progress:** Fire Imagery & Effects Complete ✅
+**Phase:** Phase 4 - AI Chatbot Integration
+**Week:** Week 6 - EPROM AI Companion Implementation
+**Progress:** AI Chatbot Core Implemented ✅ (needs API key & testing)
 **Last Updated:** 2026-02-11
 
 ### What's Working
@@ -43,10 +43,23 @@ Transform the existing Streamlit heater efficiency calculator into a stunning sh
 ✅ **Detailed results tables with proper labels & units**
 ✅ **Toast notification system (replaced alerts)**
 ✅ **Energy balance calculation (Absorbed/Stack Loss/Radiation)**
+✅ **EPROM AI Companion - Chat interface with Claude API** 🎉
+✅ **Swappable LLM provider layer** (Claude → Gemini/OpenAI ready)
+✅ **7 AI tools** (fill_inputs, trigger_calculate, get_results, get_inputs, load_scenario, scroll_to_section, show_insight)
+✅ **Visual action executor** - AI cursor animates to fields, types values, clicks buttons
+✅ **7 scenario presets** (design baseline, high/low efficiency, stress test, optimal, high excess air, rich fuel)
+✅ **Dynamic system prompt** with current app state injection
+✅ **Tool use loop** - Claude calls tools → execute → return results → repeat until done
+✅ **Chat renderer** with markdown, typing indicator, quick action chips, insight cards
+✅ **Analysis engine** - What-if, sensitivity analysis, anomaly detection
+✅ **Secret model switcher** - Easter egg: 10 clicks on EPROM logo to reveal Sonnet/Opus/Haiku selector
+✅ **Vercel serverless backend** (`/api/chat.js`) proxies Claude API
+✅ **Conversation history** with auto-trimming at 20 messages
+✅ **Context-aware quick chips** - change based on whether results exist
 
 ### What's Not Working Yet
-⚠️ AI chatbot (Week 6-8)
-⚠️ Visual AI animations (Week 7)
+⚠️ API key needs to be added to `.env.local` for local testing
+⚠️ Vercel deployment pending (needs `vercel env add ANTHROPIC_API_KEY`)
 ⚠️ Light theme polish (minor)
 
 ## Completed Work
@@ -296,6 +309,51 @@ tests/
 
 ## In-Progress Work
 
+### Week 6: EPROM AI Companion (100% Complete) ✅
+**Status:** Complete - Needs API key configuration for testing
+**Completed:** 2026-02-11
+
+**Architecture:**
+- **Backend**: Vercel serverless function (`api/chat.js`) → Claude API proxy
+- **Provider Layer**: Swappable LLM providers (Claude now, Gemini/OpenAI later)
+- **Tool Use**: 7 tools for form interaction, calculation, analysis
+- **Visual Actions**: Animated AI cursor, typing, button clicking
+- **Chat UI**: Markdown rendering, typing indicator, quick chips, insight cards
+
+**Files Created (12 new files):**
+```
+api/chat.js                           - Vercel serverless (Claude proxy)
+vercel.json                           - Vercel configuration
+.env.local                            - API key (gitignored)
+src/ai/providers/base-provider.js     - Abstract LLM interface
+src/ai/providers/claude-provider.js   - Claude API provider
+src/ai/llm-provider.js               - Provider factory
+src/ai/tool-definitions.js            - 7 tool schemas
+src/ai/system-prompt.js               - Dynamic system prompt
+src/ai/scenario-presets.js            - 7 scenario presets
+src/ai/chat-renderer.js              - Message rendering
+src/ai/analysis-engine.js            - What-if & sensitivity
+src/styles/_ai-chat.scss             - AI chat styles
+```
+
+**Files Modified (5 files):**
+```
+src/ai/chat-interface.js  - Full rewrite (46 → ~320 lines)
+src/ai/visual-actions.js  - Full rewrite (84 → ~200 lines)
+src/main.js               - Updated constructor, result notification
+src/styles/main.scss      - Added @import 'ai-chat'
+index.html                - EPROM branding, model selector, welcome msg
+vite.config.js            - Dev proxy, updated manual chunks
+package.json              - Added @anthropic-ai/sdk
+```
+
+**Build Stats:**
+- AI chunk: 35.5 kB (11.25 kB gzipped)
+- Engine chunk: 92.4 kB (17.8 kB gzipped)
+- Total CSS: 15.4 kB (3.8 kB gzipped)
+
+---
+
 ### Week 4: Premium UI Redesign (100% Complete) ✅
 **Status:** Complete
 **Completed:** 2026-02-11
@@ -393,11 +451,20 @@ Performance:
 
 ## Next Steps
 
-### Week 6-8: AI Chatbot
-1. Set up Vercel serverless function
-2. Integrate Claude API
-3. Implement visual animation system
-4. Build chat interface
+### Week 7-8: Testing & Deployment
+1. Add Claude API key to `.env.local` for local testing
+2. Run `vercel dev` + `npm run dev` for local end-to-end testing
+3. Test all 7 AI tools (fill, calculate, results, inputs, scenario, scroll, insight)
+4. Test visual actions (cursor animation, typing, button click)
+5. Test conversation flow (multi-turn with tool use loop)
+6. Deploy to Vercel: `vercel link` → `vercel env add ANTHROPIC_API_KEY` → `vercel --prod`
+7. Test production deployment
+
+### Week 9: Polish
+1. Token optimization (conversation trimming, result truncation)
+2. Action preview panel (show planned actions before executing)
+3. Light theme polish
+4. Performance profiling
 
 ---
 
@@ -499,13 +566,14 @@ All systems operational! Ready for next phase.
 | 3 | UI Integration | Engine connected to UI, charts, tables | ✅ Complete |
 | 4 | UI | Maxton template + fire theme integration | ✅ Complete |
 | 5 | UI | Fire imagery, video bg, sound effects | ✅ Complete |
-| 6-8 | AI | Chatbot with visual animations working | ⬜ Not Started |
+| 6 | AI | EPROM AI Companion - Core implementation | ✅ Complete |
+| 7-8 | AI | Testing & end-to-end validation | ⬜ Not Started |
 | 9 | Polish | Optimized, responsive, professional | ⬜ Not Started |
 | 10 | Testing | All tests passing, validated | ⬜ Not Started |
 | 11 | Deploy | Live on Vercel, documented | ⬜ Not Started |
 
-**Overall Progress: ~50% complete (Week 5 of 11)**
-**Status:** 🟢 **Ahead of Schedule! Professional fire imagery & effects integrated!**
+**Overall Progress: ~65% complete (Week 6 of 11)**
+**Status:** 🟢 **Ahead of Schedule! AI Companion fully implemented, needs API key for testing!**
 
 ---
 
@@ -533,37 +601,44 @@ All systems operational! Ready for next phase.
 ---
 
 **Next Session TODO:**
-1. 🔴 **PRIORITY #1: Discuss AI Bot Capabilities in Full Detail**
-   - What can the bot do? What can't it do?
-   - Every feature and interaction must be discussed and agreed upon BEFORE coding
-   - User explicitly requested: "we need to discuss in every detail what AI bot will be capable of doing"
-   - NO coding until full agreement on bot capabilities
-2. 🎯 **THEN: Week 6-8 - AI Chatbot Implementation**
-   - Architecture: Vercel serverless function (proxy for Claude API key)
-   - Set up `/api/chat.js` serverless function
-   - Integrate Claude API
-   - Implement agreed-upon bot capabilities
-   - Build chat interface with context-aware responses
+1. 🔴 **PRIORITY #1: Add Claude API Key**
+   - Add your Anthropic API key to `.env.local`: `ANTHROPIC_API_KEY=sk-ant-...`
+2. 🎯 **PRIORITY #2: Local End-to-End Testing**
+   - Run `vercel dev` (serves /api/chat on localhost:3000)
+   - Run `npm run dev` in parallel (Vite on :5173 with proxy)
+   - Test chat: "What is the current thermal efficiency?"
+   - Test visual actions: "Set fuel flow to 900"
+   - Test scenario: "Load the optimal scenario and calculate"
+3. 📦 **PRIORITY #3: Deploy to Vercel**
+   - `vercel link` → create project
+   - `vercel env add ANTHROPIC_API_KEY`
+   - `vercel --prod`
 
 **Git Status:**
 - Branch: `main`
-- Last commit: "feat: add professional fire imagery, video bg & ambient sound from Envato"
+- Pending commit: AI Companion implementation (12 new files, 7 modified)
 
 ---
 
-**🎉 WEEK 5 COMPLETE! 🎉**
+**🎉 WEEK 6 COMPLETE! 🎉**
 
-**What We Accomplished This Session (Week 5):**
-- ✅ Downloaded "Night View of the Oil Refinery Plant" video from Envato Elements
-- ✅ Compressed video from 207 MB .mov → 4.7 MB .mp4 with ffmpeg
-- ✅ Downloaded "Fire Loop Steady Flame" ambient sound from Envato Elements
-- ✅ Converted WAV → MP3 (192kbps, 1.1 MB)
-- ✅ Downloaded "Realistic Fire Embers Rising Particles Loop" overlay from Envato
-- ✅ Integrated full-screen video background with dark overlay gradient
-- ✅ Added fire embers overlay with mix-blend-mode: screen (opacity 0.2)
-- ✅ Added ambient fire sound with toggle control in header
-- ✅ Removed old CSS particle animations (replaced with professional assets)
-- ✅ User-tuned embers opacity (0.6 → 0.35 → 0.2) for professional appearance
-- ✅ All 406 formulas still calculating at 100% accuracy
+**What We Accomplished This Session (Week 6):**
+- ✅ Created Vercel serverless backend (`api/chat.js`) - Claude API proxy
+- ✅ Created `vercel.json` configuration
+- ✅ Created swappable LLM provider layer (Base → Claude → Factory)
+- ✅ Created 7 Claude tool definitions (fill, calculate, results, inputs, scenario, scroll, insight)
+- ✅ Created dynamic system prompt builder (injects field metadata + current results)
+- ✅ Created 7 scenario presets (design, high/low eff, stress, optimal, excess air, rich fuel)
+- ✅ Rewrote visual action executor (animated cursor, typing, section expansion)
+- ✅ Created chat renderer (markdown, typing indicator, quick chips, insight cards)
+- ✅ Created analysis engine (what-if, sensitivity, anomaly detection)
+- ✅ Rewrote chat interface (full tool use loop orchestrator)
+- ✅ Created AI chat SCSS styles (chips, insights, cursor trail, model selector)
+- ✅ Updated `index.html` with EPROM branding, secret model selector
+- ✅ Updated `main.js` to wire new ChatInterface constructor
+- ✅ Updated `vite.config.js` with dev proxy and expanded chunks
+- ✅ Installed `@anthropic-ai/sdk`
+- ✅ Production build successful (AI chunk: 35.5 kB gzipped: 11.25 kB)
+- ✅ Secret Easter egg: 10 clicks on EPROM logo reveals Sonnet/Opus/Haiku selector
 
-**Ready for Week 6-8:** AI Chatbot integration!
+**Ready for Week 7-8:** API key setup, local testing, and Vercel deployment!

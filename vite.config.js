@@ -23,7 +23,15 @@ export default defineConfig({
           ],
           'ai': [
             './src/ai/visual-actions.js',
-            './src/ai/chat-interface.js'
+            './src/ai/chat-interface.js',
+            './src/ai/chat-renderer.js',
+            './src/ai/analysis-engine.js',
+            './src/ai/llm-provider.js',
+            './src/ai/providers/base-provider.js',
+            './src/ai/providers/claude-provider.js',
+            './src/ai/tool-definitions.js',
+            './src/ai/system-prompt.js',
+            './src/ai/scenario-presets.js'
           ]
         }
       }
@@ -32,7 +40,13 @@ export default defineConfig({
   },
   server: {
     port: 5173,
-    open: true
+    open: true,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:3000',
+        changeOrigin: true,
+      }
+    }
   },
   test: {
     globals: true,
