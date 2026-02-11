@@ -5,8 +5,8 @@ Transform the existing Streamlit heater efficiency calculator into a stunning sh
 
 ## Current Status
 **Phase:** Phase 3 - Beautiful UI with Maxton Template
-**Week:** Week 4 - Premium UI Integration
-**Progress:** UI Redesign Complete ✅
+**Week:** Week 5 - Fire Imagery & Professional Effects
+**Progress:** Fire Imagery & Effects Complete ✅
 **Last Updated:** 2026-02-11
 
 ### What's Working
@@ -18,7 +18,9 @@ Transform the existing Streamlit heater efficiency calculator into a stunning sh
 ✅ **ApexCharts** (replaced Plotly.js - bar chart + donut chart)
 ✅ KPI cards with gradient icon badges and glow effects
 ✅ Detailed results tables with monospace values
-✅ Fire particle background animation
+✅ **Video background** - Oil refinery night scene (Envato Elements)
+✅ **Fire embers overlay** - Rising embers with mix-blend-mode: screen
+✅ **Ambient fire sound** - Loopable fire crackle with toggle control
 ✅ Custom loading screen with fire animation
 ✅ Toast notifications with glassmorphism
 ✅ Bootstrap offcanvas AI chat panel
@@ -45,7 +47,6 @@ Transform the existing Streamlit heater efficiency calculator into a stunning sh
 ### What's Not Working Yet
 ⚠️ AI chatbot (Week 6-8)
 ⚠️ Visual AI animations (Week 7)
-⚠️ Fire/heater hero imagery and photos (Week 5)
 ⚠️ Light theme polish (minor)
 
 ## Completed Work
@@ -354,14 +355,43 @@ Performance:
 
 ---
 
-## Next Steps
+### Week 5: Fire Imagery & Professional Effects (100% Complete) ✅
+**Status:** Complete
+**Completed:** 2026-02-11
 
-### Week 5: UI Polish & Fire Imagery
-1. Add fire/heater hero imagery (photos from Envato Elements)
-2. Add more dazzling visual effects (glowing borders, animated gradients)
-3. Polish light theme support
-4. Add responsive fine-tuning
-5. Performance optimization
+**Assets Downloaded from Envato Elements:**
+- **Background Video:** "Night View of the Oil Refinery Plant" by Bebimil
+  - Compressed from 207 MB .mov → 4.7 MB .mp4 (CRF 18, libx264, 1920x1080)
+- **Fire Embers Overlay:** "Realistic Fire Embers Rising Particles Loop" by E-Skui
+  - 1080P version, 19s loop, black background (10.4 MB)
+- **Ambient Sound:** "Fire Loop Steady Flame Burning Hiss Blaze Crackle 01" by ESMTeam
+  - Converted from WAV → MP3 (192kbps, 1.1 MB, 28.8s loop)
+- **Hero Photo:** Oil refinery with fire (6.3 MB JPG, downloaded earlier)
+
+**What was done:**
+1. ✅ **Video background** - Full-screen looping refinery night scene behind UI
+2. ✅ **Dark overlay gradient** - Semi-transparent gradient preserving readability
+3. ✅ **Fire embers overlay** - Rising embers with `mix-blend-mode: screen` (opacity 0.2)
+4. ✅ **Ambient fire sound** - Loopable fire crackle with header toggle button
+5. ✅ **Sound toggle UI** - Material icon button with pulse animation when active
+6. ✅ **Removed old CSS particles** - Replaced programmatic particles with professional Envato assets
+7. ✅ **ffmpeg compression** - Video 207MB→4.7MB, audio WAV→MP3
+
+**Files Modified:**
+- `index.html` - Added video bg, embers overlay, audio element, sound toggle
+- `src/styles/main.scss` - Video/overlay/sound CSS replacing old particle styles
+- `src/components/ui-manager.js` - Removed createFireParticles() method
+- `src/main.js` - Added toggleAmbientSound() function
+
+**Files Added:**
+- `public/assets/media/refinery-night.mp4` (4.7 MB)
+- `public/assets/media/fire-embers-overlay.mp4` (10.4 MB)
+- `public/assets/media/fire-ambient.mp3` (1.1 MB)
+- `public/assets/media/refinery-fire.jpg` (6.3 MB)
+
+---
+
+## Next Steps
 
 ### Week 6-8: AI Chatbot
 1. Set up Vercel serverless function
@@ -443,8 +473,11 @@ All systems operational! Ready for next phase.
 ### Available Resources
 - **Envato Elements Premium Account**: https://elements.envato.com/
   - Templates, stock photos, graphics, fonts, videos, sound effects
-  - Use for fire/heater imagery, stock photos, additional UI components
-  - Already used: Maxton Bootstrap 5 Admin Dashboard Template
+  - Already used:
+    - Maxton Bootstrap 5 Admin Dashboard Template
+    - "Night View of the Oil Refinery Plant" video by Bebimil
+    - "Realistic Fire Embers Rising Particles Loop" by E-Skui
+    - "Fire Loop Steady Flame Burning Hiss Blaze Crackle 01" by ESMTeam
 
 ---
 
@@ -465,14 +498,14 @@ All systems operational! Ready for next phase.
 | 2-3 | Calculations | 406 formulas ported, 100% accuracy | ✅ Complete |
 | 3 | UI Integration | Engine connected to UI, charts, tables | ✅ Complete |
 | 4 | UI | Maxton template + fire theme integration | ✅ Complete |
-| 5 | UI | Fire imagery, polish, animations | ⬜ Not Started |
+| 5 | UI | Fire imagery, video bg, sound effects | ✅ Complete |
 | 6-8 | AI | Chatbot with visual animations working | ⬜ Not Started |
 | 9 | Polish | Optimized, responsive, professional | ⬜ Not Started |
 | 10 | Testing | All tests passing, validated | ⬜ Not Started |
 | 11 | Deploy | Live on Vercel, documented | ⬜ Not Started |
 
-**Overall Progress: ~45% complete (Week 4 of 11)**
-**Status:** 🟢 **Ahead of Schedule! Premium UI with Maxton template done!**
+**Overall Progress: ~50% complete (Week 5 of 11)**
+**Status:** 🟢 **Ahead of Schedule! Professional fire imagery & effects integrated!**
 
 ---
 
@@ -500,35 +533,31 @@ All systems operational! Ready for next phase.
 ---
 
 **Next Session TODO:**
-1. 🎯 **NEXT SESSION: Week 5 - Fire Imagery & Visual Polish**
-   - Download fire/heater photos from Envato Elements
-   - Add hero section with heater imagery
-   - Add more glowing/neon effects
-   - Polish light theme
-   - Fine-tune responsive design
+1. 🎯 **NEXT SESSION: Week 6-8 - AI Chatbot**
+   - Set up Vercel serverless function
+   - Integrate Claude API
+   - Implement visual animation system (AI fills fields, clicks buttons)
+   - Build chat interface with context-aware responses
 
 **Git Status:**
 - Branch: `main`
-- Last commit: "feat: premium UI redesign with Maxton template and fire theme"
+- Last commit: "feat: add professional fire imagery, video bg & ambient sound from Envato"
 
 ---
 
-**🎉 MAJOR MILESTONE ACHIEVED! 🎉**
+**🎉 WEEK 5 COMPLETE! 🎉**
 
-Week 4 (Premium UI Redesign) is **100% COMPLETE!**
-
-**What We Accomplished This Session:**
-- ✅ Downloaded Maxton Bootstrap 5 Admin template from Envato Elements
-- ✅ Integrated Maxton's dark theme layout (sidebar, header, cards)
-- ✅ Custom fire-themed SCSS (orange/red gradients, glow effects)
-- ✅ Replaced Plotly.js with ApexCharts (smaller, better dark theme support)
-- ✅ MetisMenu sidebar navigation
-- ✅ Collapsible input cards with Bootstrap collapse
-- ✅ KPI cards with gradient icon badges
-- ✅ Fire particle background animation
-- ✅ Custom loading screen with fire logo
-- ✅ Bootstrap offcanvas for AI chat panel
-- ✅ Glassmorphism toast notifications
+**What We Accomplished This Session (Week 5):**
+- ✅ Downloaded "Night View of the Oil Refinery Plant" video from Envato Elements
+- ✅ Compressed video from 207 MB .mov → 4.7 MB .mp4 with ffmpeg
+- ✅ Downloaded "Fire Loop Steady Flame" ambient sound from Envato Elements
+- ✅ Converted WAV → MP3 (192kbps, 1.1 MB)
+- ✅ Downloaded "Realistic Fire Embers Rising Particles Loop" overlay from Envato
+- ✅ Integrated full-screen video background with dark overlay gradient
+- ✅ Added fire embers overlay with mix-blend-mode: screen (opacity 0.2)
+- ✅ Added ambient fire sound with toggle control in header
+- ✅ Removed old CSS particle animations (replaced with professional assets)
+- ✅ User-tuned embers opacity (0.6 → 0.35 → 0.2) for professional appearance
 - ✅ All 406 formulas still calculating at 100% accuracy
 
-**Ready for Week 5:** Fire imagery and visual polish!
+**Ready for Week 6-8:** AI Chatbot integration!

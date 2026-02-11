@@ -39,6 +39,26 @@
 
 <body>
 
+    <!-- Video Background -->
+    <div class="video-bg-container">
+        <video id="bg-video" autoplay muted loop playsinline>
+            <source src="/assets/media/refinery-night.mp4" type="video/mp4">
+        </video>
+        <div class="video-bg-overlay"></div>
+    </div>
+
+    <!-- Fire Embers Overlay -->
+    <div class="fire-embers-overlay">
+        <video id="embers-video" autoplay muted loop playsinline>
+            <source src="/assets/media/fire-embers-overlay.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- Ambient Fire Sound -->
+    <audio id="ambient-sound" loop preload="auto">
+        <source src="/assets/media/fire-ambient.mp3" type="audio/mpeg">
+    </audio>
+
     <!-- Loading Screen -->
     <div id="loading-screen" class="heater-loading-screen">
         <div class="loading-content">
@@ -187,6 +207,11 @@
             </div>
             <ul class="navbar-nav gap-1 nav-right-links align-items-center">
                 <li class="nav-item">
+                    <a class="nav-link sound-toggle" href="javascript:;" id="toggle-sound" title="Toggle Ambient Sound">
+                        <i class="material-icons-outlined">volume_off</i>
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link" href="javascript:;" id="toggle-theme" title="Toggle Theme">
                         <i class="material-icons-outlined">dark_mode</i>
                     </a>
@@ -206,8 +231,7 @@
     <main class="main-wrapper">
         <div class="main-content">
 
-            <!-- Fire Particles Background -->
-            <div class="fire-particles" id="fire-particles"></div>
+            <!-- Fire effects provided by Envato video overlays -->
 
             <!-- Page Breadcrumb -->
             <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">

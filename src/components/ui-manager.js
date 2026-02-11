@@ -66,9 +66,6 @@ export class UIManager {
         // Generate input fields
         this.generateInputFields();
 
-        // Create fire particles
-        this.createFireParticles();
-
         console.log('UIManager: Initialized');
     }
 
@@ -111,24 +108,6 @@ export class UIManager {
             `;
             container.appendChild(fieldDiv);
         });
-    }
-
-    /**
-     * Create fire particle elements for background animation
-     */
-    createFireParticles() {
-        const container = document.getElementById('fire-particles');
-        if (!container) return;
-
-        const particleCount = 15;
-        for (let i = 0; i < particleCount; i++) {
-            const particle = document.createElement('div');
-            particle.className = 'fire-particle';
-            particle.style.left = `${Math.random() * 100}%`;
-            particle.style.animationDelay = `${Math.random() * 4}s`;
-            particle.style.animationDuration = `${3 + Math.random() * 3}s`;
-            container.appendChild(particle);
-        }
     }
 
     /**

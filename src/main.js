@@ -119,6 +119,12 @@ function setupEventListeners() {
         }
     }
 
+    // Sound toggle
+    const toggleSoundBtn = document.getElementById('toggle-sound');
+    if (toggleSoundBtn) {
+        toggleSoundBtn.addEventListener('click', toggleAmbientSound);
+    }
+
     // Real-time input validation
     if (form) {
         form.addEventListener('input', handleInputChange);
@@ -194,6 +200,31 @@ function handleInputChange(event) {
         } else {
             input.classList.remove('is-invalid');
         }
+    }
+}
+
+/**
+ * Toggle ambient fire sound
+ */
+function toggleAmbientSound() {
+    const audio = document.getElementById('ambient-sound');
+    const btn = document.getElementById('toggle-sound');
+    const icon = btn ? btn.querySelector('i') : null;
+
+    if (!audio) return;
+
+    if (audio.paused) {
+        audio.volume = 0.3;
+        audio.play().then(() => {
+            if (icon) icon.textContent = 'volume_up';
+            if (btn) btn.classList.add('sound-on');
+        }).catch(err => {
+            console.warn('Audio play blocked:', err.message);
+        });
+    } else {
+        audio.pause();
+        if (icon) icon.textContent = 'volume_off';
+        if (btn) btn.classList.remove('sound-on');
     }
 }
 
