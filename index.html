@@ -1,28 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🔥 Heater Efficiency Calculator</title>
-    <meta name="description" content="Industrial heater efficiency calculator with AI chatbot assistant">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Heater Efficiency Calculator | Industrial Performance Dashboard</title>
+    <link rel="icon" href="/vendor/images/favicon-32x32.png" type="image/png">
 
-    <!-- Preconnect to optimize loading -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Pace.js Loading -->
+    <link href="/vendor/css/pace.min.css" rel="stylesheet">
+    <script src="/vendor/js/pace.min.js"></script>
 
-    <!-- Google Fonts - Roboto for modern industrial look -->
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Plugins CSS -->
+    <link href="/vendor/plugins/perfect-scrollbar/css/perfect-scrollbar.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="/vendor/plugins/metismenu/metisMenu.min.css">
+    <link rel="stylesheet" type="text/css" href="/vendor/plugins/metismenu/mm-vertical.css">
+    <link rel="stylesheet" type="text/css" href="/vendor/plugins/simplebar/css/simplebar.css">
 
-    <!-- Font Awesome for icons -->
+    <!-- Bootstrap CSS -->
+    <link href="/vendor/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Material+Icons+Outlined" rel="stylesheet">
+
+    <!-- Font Awesome for extra icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Maxton CSS -->
+    <link href="/vendor/css/bootstrap-extended.css" rel="stylesheet">
+    <link href="/vendor/sass/main.css" rel="stylesheet">
+    <link href="/vendor/sass/dark-theme.css" rel="stylesheet">
+    <link href="/vendor/sass/responsive.css" rel="stylesheet">
+
+    <!-- Custom Fire Theme (loaded via Vite) -->
 </head>
+
 <body>
+
     <!-- Loading Screen -->
-    <div id="loading-screen" class="loading-screen">
-        <div class="flame-animation">
-            <i class="fas fa-fire-flame-curved"></i>
+    <div id="loading-screen" class="heater-loading-screen">
+        <div class="loading-content">
+            <div class="fire-logo-container">
+                <i class="fas fa-fire-flame-curved fire-logo-icon"></i>
+            </div>
+            <h2 class="loading-title">Heater Efficiency Calculator</h2>
+            <p class="loading-subtitle">Initializing 406 formulas...</p>
+            <div class="loading-bar">
+                <div class="loading-bar-fill"></div>
+            </div>
         </div>
-        <p>Initializing Calculator...</p>
     </div>
 
     <!-- AI Cursor for Visual Interactions -->
@@ -30,284 +58,529 @@
         <i class="fas fa-arrow-pointer"></i>
     </div>
 
-    <!-- Main Application Container -->
-    <div id="app" class="app-container" style="display: none;">
+    <!--start sidebar-->
+    <aside class="sidebar-wrapper" data-simplebar="true">
+        <div class="sidebar-header">
+            <div class="logo-icon">
+                <i class="fas fa-fire-flame-curved" style="font-size: 1.8rem; color: #ff6b35;"></i>
+            </div>
+            <div class="logo-name flex-grow-1">
+                <h5 class="mb-0">HeaterCalc</h5>
+            </div>
+            <div class="sidebar-close">
+                <span class="material-icons-outlined">close</span>
+            </div>
+        </div>
+        <div class="sidebar-nav">
+            <!--navigation-->
+            <ul class="metismenu" id="sidenav">
+                <li class="menu-label">Input Parameters</li>
+                <li>
+                    <a href="javascript:;" class="has-arrow">
+                        <div class="parent-icon"><i class="material-icons-outlined">speed</i></div>
+                        <div class="menu-title">Operation Data</div>
+                    </a>
+                    <ul>
+                        <li>
+                            <a href="javascript:;" onclick="scrollToSection('section-operation')">
+                                <i class="material-icons-outlined">arrow_right</i>View / Edit
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="javascript:;" class="has-arrow">
+                        <div class="parent-icon"><i class="material-icons-outlined">science</i></div>
+                        <div class="menu-title">Fuel Gas Composition</div>
+                    </a>
+                    <ul>
+                        <li>
+                            <a href="javascript:;" onclick="scrollToSection('section-fuel')">
+                                <i class="material-icons-outlined">arrow_right</i>View / Edit
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="javascript:;" class="has-arrow">
+                        <div class="parent-icon"><i class="material-icons-outlined">trending_up</i></div>
+                        <div class="menu-title">Trends</div>
+                    </a>
+                    <ul>
+                        <li>
+                            <a href="javascript:;" onclick="scrollToSection('section-trends')">
+                                <i class="material-icons-outlined">arrow_right</i>View / Edit
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="javascript:;" class="has-arrow">
+                        <div class="parent-icon"><i class="material-icons-outlined">air</i></div>
+                        <div class="menu-title">CEMS</div>
+                    </a>
+                    <ul>
+                        <li>
+                            <a href="javascript:;" onclick="scrollToSection('section-cems')">
+                                <i class="material-icons-outlined">arrow_right</i>View / Edit
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="javascript:;" class="has-arrow">
+                        <div class="parent-icon"><i class="material-icons-outlined">settings</i></div>
+                        <div class="menu-title">Constants</div>
+                    </a>
+                    <ul>
+                        <li>
+                            <a href="javascript:;" onclick="scrollToSection('section-constants')">
+                                <i class="material-icons-outlined">arrow_right</i>View / Edit
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="menu-label">Results</li>
+                <li>
+                    <a href="javascript:;" onclick="scrollToSection('kpi-section')">
+                        <div class="parent-icon"><i class="material-icons-outlined">dashboard</i></div>
+                        <div class="menu-title">KPI Dashboard</div>
+                    </a>
+                </li>
+                <li>
+                    <a href="javascript:;" onclick="scrollToSection('charts-section')">
+                        <div class="parent-icon"><i class="material-icons-outlined">bar_chart</i></div>
+                        <div class="menu-title">Charts</div>
+                    </a>
+                </li>
+                <li>
+                    <a href="javascript:;" onclick="scrollToSection('details-section')">
+                        <div class="parent-icon"><i class="material-icons-outlined">table_chart</i></div>
+                        <div class="menu-title">Detailed Results</div>
+                    </a>
+                </li>
+                <li class="menu-label">Tools</li>
+                <li>
+                    <a href="javascript:;" id="open-chat">
+                        <div class="parent-icon"><i class="material-icons-outlined">smart_toy</i></div>
+                        <div class="menu-title">AI Assistant</div>
+                    </a>
+                </li>
+            </ul>
+            <!--end navigation-->
+        </div>
+    </aside>
+    <!--end sidebar-->
 
-        <!-- Header -->
-        <header class="app-header">
-            <div class="header-content">
-                <div class="logo">
-                    <i class="fas fa-fire-flame-curved"></i>
-                    <h1>Heater Efficiency Calculator</h1>
+    <!--start header-->
+    <header class="top-header">
+        <nav class="navbar navbar-expand align-items-center gap-4">
+            <div class="btn-toggle">
+                <a href="javascript:;"><i class="material-icons-outlined">menu</i></a>
+            </div>
+            <div class="d-flex align-items-center gap-3 header-fire-brand flex-grow-1">
+                <i class="fas fa-fire-flame-curved fire-header-icon"></i>
+                <div>
+                    <h6 class="mb-0 fw-bold fire-title">Heater Efficiency Calculator</h6>
+                    <small class="fire-subtitle">Industrial Performance Monitoring System</small>
                 </div>
-                <div class="header-actions">
-                    <button id="toggle-theme" class="btn-icon" title="Toggle Theme">
-                        <i class="fas fa-moon"></i>
+            </div>
+            <ul class="navbar-nav gap-1 nav-right-links align-items-center">
+                <li class="nav-item">
+                    <a class="nav-link" href="javascript:;" id="toggle-theme" title="Toggle Theme">
+                        <i class="material-icons-outlined">dark_mode</i>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link position-relative" href="javascript:;" id="nav-open-chat" title="AI Assistant">
+                        <i class="material-icons-outlined">smart_toy</i>
+                        <span class="badge-notify">AI</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <!--end header-->
+
+    <!--start main wrapper-->
+    <main class="main-wrapper">
+        <div class="main-content">
+
+            <!-- Fire Particles Background -->
+            <div class="fire-particles" id="fire-particles"></div>
+
+            <!-- Page Breadcrumb -->
+            <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
+                <div class="breadcrumb-title pe-3">Dashboard</div>
+                <div class="ps-3">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0 p-0">
+                            <li class="breadcrumb-item"><a href="javascript:;"><i class="material-icons-outlined">home</i></a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Heater Efficiency</li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="ms-auto">
+                    <button type="button" id="load-defaults" class="btn btn-outline-warning btn-sm rounded-5">
+                        <i class="fas fa-undo me-1"></i> Load Defaults
                     </button>
-                    <button id="open-chat" class="btn-icon" title="AI Assistant">
-                        <i class="fas fa-robot"></i>
-                        <span class="notification-dot"></span>
+                    <button type="button" id="calculate-btn" class="btn fire-btn-primary btn-sm rounded-5 ms-2">
+                        <i class="fas fa-calculator me-1"></i> Calculate
                     </button>
                 </div>
             </div>
-        </header>
 
-        <!-- Main Content -->
-        <main class="main-content">
+            <!-- Input Form (hidden in offcanvas on mobile, visible as cards on desktop) -->
+            <form id="heater-input-form">
 
-            <!-- Sidebar - Input Form -->
-            <aside class="sidebar" id="sidebar">
-                <div class="sidebar-header">
-                    <h2>Input Parameters</h2>
-                    <button id="toggle-sidebar" class="btn-icon">
-                        <i class="fas fa-bars"></i>
-                    </button>
-                </div>
+                <!-- Input Parameters Row -->
+                <div class="row g-3 mb-4" id="input-cards-row">
 
-                <div class="sidebar-content">
-                    <!-- Input form will be dynamically generated -->
-                    <form id="heater-input-form">
-
-                        <!-- Section 1: Operation Data -->
-                        <div class="input-section" id="section-operation">
-                            <h3 class="section-title">
-                                <i class="fas fa-gauge"></i>
-                                Operation Data
-                            </h3>
-                            <div class="input-fields" id="fields-operation">
-                                <!-- Fields will be generated by JS -->
+                    <!-- Operation Data Card -->
+                    <div class="col-12 col-lg-6 col-xl-4" id="section-operation">
+                        <div class="card rounded-4 border-0 shadow-sm heater-input-card">
+                            <div class="card-header bg-transparent border-bottom-0 pt-3">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="fire-icon-badge">
+                                        <i class="material-icons-outlined">speed</i>
+                                    </div>
+                                    <h6 class="mb-0 fw-bold">Operation Data</h6>
+                                    <button type="button" class="btn btn-sm ms-auto collapse-toggle" data-bs-toggle="collapse" data-bs-target="#fields-operation-collapse">
+                                        <i class="material-icons-outlined">expand_more</i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="collapse show" id="fields-operation-collapse">
+                                <div class="card-body pt-2" id="fields-operation">
+                                    <!-- Generated by JS -->
+                                </div>
                             </div>
                         </div>
+                    </div>
 
-                        <!-- Section 2: Fuel Gas Composition -->
-                        <div class="input-section" id="section-fuel">
-                            <h3 class="section-title">
-                                <i class="fas fa-flask"></i>
-                                Fuel Gas Composition
-                            </h3>
-                            <div class="input-fields" id="fields-fuel">
-                                <!-- Fields will be generated by JS -->
+                    <!-- Fuel Gas Composition Card -->
+                    <div class="col-12 col-lg-6 col-xl-4" id="section-fuel">
+                        <div class="card rounded-4 border-0 shadow-sm heater-input-card">
+                            <div class="card-header bg-transparent border-bottom-0 pt-3">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="fire-icon-badge">
+                                        <i class="material-icons-outlined">science</i>
+                                    </div>
+                                    <h6 class="mb-0 fw-bold">Fuel Gas Composition</h6>
+                                    <button type="button" class="btn btn-sm ms-auto collapse-toggle" data-bs-toggle="collapse" data-bs-target="#fields-fuel-collapse">
+                                        <i class="material-icons-outlined">expand_more</i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="collapse" id="fields-fuel-collapse">
+                                <div class="card-body pt-2" id="fields-fuel">
+                                    <!-- Generated by JS -->
+                                </div>
                             </div>
                         </div>
+                    </div>
 
-                        <!-- Section 3: Trends -->
-                        <div class="input-section" id="section-trends">
-                            <h3 class="section-title">
-                                <i class="fas fa-chart-line"></i>
-                                Trends
-                            </h3>
-                            <div class="input-fields" id="fields-trends">
-                                <!-- Fields will be generated by JS -->
+                    <!-- Trends Card -->
+                    <div class="col-12 col-lg-6 col-xl-4" id="section-trends">
+                        <div class="card rounded-4 border-0 shadow-sm heater-input-card">
+                            <div class="card-header bg-transparent border-bottom-0 pt-3">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="fire-icon-badge">
+                                        <i class="material-icons-outlined">trending_up</i>
+                                    </div>
+                                    <h6 class="mb-0 fw-bold">Trends</h6>
+                                    <button type="button" class="btn btn-sm ms-auto collapse-toggle" data-bs-toggle="collapse" data-bs-target="#fields-trends-collapse">
+                                        <i class="material-icons-outlined">expand_more</i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="collapse" id="fields-trends-collapse">
+                                <div class="card-body pt-2" id="fields-trends">
+                                    <!-- Generated by JS -->
+                                </div>
                             </div>
                         </div>
+                    </div>
 
-                        <!-- Section 4: CEMS -->
-                        <div class="input-section" id="section-cems">
-                            <h3 class="section-title">
-                                <i class="fas fa-wind"></i>
-                                CEMS
-                            </h3>
-                            <div class="input-fields" id="fields-cems">
-                                <!-- Fields will be generated by JS -->
+                    <!-- CEMS Card -->
+                    <div class="col-12 col-lg-6 col-xl-4" id="section-cems">
+                        <div class="card rounded-4 border-0 shadow-sm heater-input-card">
+                            <div class="card-header bg-transparent border-bottom-0 pt-3">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="fire-icon-badge">
+                                        <i class="material-icons-outlined">air</i>
+                                    </div>
+                                    <h6 class="mb-0 fw-bold">CEMS</h6>
+                                    <button type="button" class="btn btn-sm ms-auto collapse-toggle" data-bs-toggle="collapse" data-bs-target="#fields-cems-collapse">
+                                        <i class="material-icons-outlined">expand_more</i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="collapse" id="fields-cems-collapse">
+                                <div class="card-body pt-2" id="fields-cems">
+                                    <!-- Generated by JS -->
+                                </div>
                             </div>
                         </div>
+                    </div>
 
-                        <!-- Section 5: Constants -->
-                        <div class="input-section" id="section-constants">
-                            <h3 class="section-title">
-                                <i class="fas fa-calculator"></i>
-                                Constants
-                            </h3>
-                            <div class="input-fields" id="fields-constants">
-                                <!-- Fields will be generated by JS -->
+                    <!-- Constants Card -->
+                    <div class="col-12 col-lg-6 col-xl-4" id="section-constants">
+                        <div class="card rounded-4 border-0 shadow-sm heater-input-card">
+                            <div class="card-header bg-transparent border-bottom-0 pt-3">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="fire-icon-badge">
+                                        <i class="material-icons-outlined">settings</i>
+                                    </div>
+                                    <h6 class="mb-0 fw-bold">Constants</h6>
+                                    <button type="button" class="btn btn-sm ms-auto collapse-toggle" data-bs-toggle="collapse" data-bs-target="#fields-constants-collapse">
+                                        <i class="material-icons-outlined">expand_more</i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="collapse" id="fields-constants-collapse">
+                                <div class="card-body pt-2" id="fields-constants">
+                                    <!-- Generated by JS -->
+                                </div>
                             </div>
                         </div>
+                    </div>
 
-                        <!-- Action Buttons -->
-                        <div class="form-actions">
-                            <button type="button" id="load-defaults" class="btn btn-secondary">
-                                <i class="fas fa-undo"></i>
-                                Load Defaults
-                            </button>
-                            <button type="submit" id="calculate-btn" class="btn btn-primary">
-                                <i class="fas fa-calculator"></i>
-                                Calculate
-                            </button>
-                        </div>
+                </div><!-- end input cards row -->
 
-                    </form>
-                </div>
-            </aside>
+            </form>
 
-            <!-- Results Dashboard -->
-            <section class="results-container" id="results">
+            <!-- Mobile Calculate Button -->
+            <div class="d-sm-none mb-3">
+                <button type="button" id="calculate-btn-mobile" class="btn fire-btn-primary w-100 rounded-5">
+                    <i class="fas fa-calculator me-1"></i> Calculate
+                </button>
+            </div>
+
+            <!-- Results Container -->
+            <div id="results">
 
                 <!-- Welcome/Empty State -->
-                <div id="empty-state" class="empty-state">
-                    <div class="empty-state-content">
+                <div id="empty-state" class="text-center py-5">
+                    <div class="empty-state-fire">
                         <i class="fas fa-fire-flame-curved"></i>
-                        <h2>Welcome to Heater Efficiency Calculator</h2>
-                        <p>Enter your heater parameters in the sidebar and click <strong>Calculate</strong> to see results.</p>
-                        <p class="hint">
-                            <i class="fas fa-lightbulb"></i>
-                            Tip: Try the <strong>AI Assistant</strong> to fill values automatically!
-                        </p>
+                    </div>
+                    <h3 class="mt-3 fw-bold">Welcome to Heater Efficiency Calculator</h3>
+                    <p class="text-secondary mb-4">Enter your heater parameters above and click <strong class="text-warning">Calculate</strong> to see results.</p>
+                    <div class="d-inline-block p-3 rounded-4 hint-box">
+                        <i class="fas fa-lightbulb text-warning me-2"></i>
+                        Tip: Try the <strong>AI Assistant</strong> in the sidebar to fill values automatically!
                     </div>
                 </div>
 
                 <!-- Results Content (hidden initially) -->
                 <div id="results-content" style="display: none;">
 
-                    <!-- KPI Cards -->
-                    <div class="kpi-section">
-                        <h2 class="section-heading">Key Performance Indicators</h2>
-                        <div class="kpi-grid">
-
-                            <div class="kpi-card">
-                                <div class="kpi-icon thermal">
-                                    <i class="fas fa-temperature-high"></i>
-                                </div>
-                                <div class="kpi-content">
-                                    <span class="kpi-label">Thermal Efficiency</span>
-                                    <span class="kpi-value" id="kpi-thermal">--</span>
-                                    <span class="kpi-unit">%</span>
-                                </div>
-                            </div>
-
-                            <div class="kpi-card">
-                                <div class="kpi-icon fuel">
-                                    <i class="fas fa-gas-pump"></i>
-                                </div>
-                                <div class="kpi-content">
-                                    <span class="kpi-label">Fuel Efficiency</span>
-                                    <span class="kpi-value" id="kpi-fuel">--</span>
-                                    <span class="kpi-unit">%</span>
+                    <!-- KPI Cards Row -->
+                    <div id="kpi-section" class="mb-4">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <i class="material-icons-outlined fire-section-icon">dashboard</i>
+                            <h5 class="mb-0 fw-bold">Key Performance Indicators</h5>
+                        </div>
+                        <div class="row g-3">
+                            <!-- Thermal Efficiency -->
+                            <div class="col-6 col-xl-3">
+                                <div class="card rounded-4 border-0 shadow-sm kpi-card kpi-thermal overflow-hidden">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="kpi-icon-box bg-grd-danger">
+                                                <i class="material-icons-outlined">thermostat</i>
+                                            </div>
+                                            <div>
+                                                <p class="mb-0 text-secondary small">Thermal Efficiency</p>
+                                                <h4 class="mb-0 fw-bold"><span id="kpi-thermal">--</span><small class="fw-normal text-secondary">%</small></h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="kpi-glow-bar bg-danger"></div>
                                 </div>
                             </div>
-
-                            <div class="kpi-card">
-                                <div class="kpi-icon air">
-                                    <i class="fas fa-wind"></i>
-                                </div>
-                                <div class="kpi-content">
-                                    <span class="kpi-label">Excess Air</span>
-                                    <span class="kpi-value" id="kpi-excess-air">--</span>
-                                    <span class="kpi-unit">%</span>
-                                </div>
-                            </div>
-
-                            <div class="kpi-card">
-                                <div class="kpi-icon ghg">
-                                    <i class="fas fa-cloud"></i>
-                                </div>
-                                <div class="kpi-content">
-                                    <span class="kpi-label">GHG Rate</span>
-                                    <span class="kpi-value" id="kpi-ghg">--</span>
-                                    <span class="kpi-unit">Ton CO₂/h</span>
+                            <!-- Fuel Efficiency -->
+                            <div class="col-6 col-xl-3">
+                                <div class="card rounded-4 border-0 shadow-sm kpi-card kpi-fuel overflow-hidden">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="kpi-icon-box bg-grd-warning">
+                                                <i class="material-icons-outlined">local_gas_station</i>
+                                            </div>
+                                            <div>
+                                                <p class="mb-0 text-secondary small">Fuel Efficiency</p>
+                                                <h4 class="mb-0 fw-bold"><span id="kpi-fuel">--</span><small class="fw-normal text-secondary">%</small></h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="kpi-glow-bar bg-warning"></div>
                                 </div>
                             </div>
-
+                            <!-- Excess Air -->
+                            <div class="col-6 col-xl-3">
+                                <div class="card rounded-4 border-0 shadow-sm kpi-card kpi-air overflow-hidden">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="kpi-icon-box bg-grd-info">
+                                                <i class="material-icons-outlined">air</i>
+                                            </div>
+                                            <div>
+                                                <p class="mb-0 text-secondary small">Excess Air</p>
+                                                <h4 class="mb-0 fw-bold"><span id="kpi-excess-air">--</span><small class="fw-normal text-secondary">%</small></h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="kpi-glow-bar bg-info"></div>
+                                </div>
+                            </div>
+                            <!-- GHG Rate -->
+                            <div class="col-6 col-xl-3">
+                                <div class="card rounded-4 border-0 shadow-sm kpi-card kpi-ghg overflow-hidden">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="kpi-icon-box bg-grd-success">
+                                                <i class="material-icons-outlined">cloud</i>
+                                            </div>
+                                            <div>
+                                                <p class="mb-0 text-secondary small">GHG Rate</p>
+                                                <h4 class="mb-0 fw-bold"><span id="kpi-ghg">--</span><small class="fw-normal text-secondary"> t/h</small></h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="kpi-glow-bar bg-success"></div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Charts Section -->
-                    <div class="charts-section">
-                        <h2 class="section-heading">Performance Analysis</h2>
-
-                        <div class="charts-grid">
+                    <!-- Charts Row -->
+                    <div id="charts-section" class="mb-4">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <i class="material-icons-outlined fire-section-icon">bar_chart</i>
+                            <h5 class="mb-0 fw-bold">Performance Analysis</h5>
+                        </div>
+                        <div class="row g-3">
                             <!-- Performance Bar Chart -->
-                            <div class="chart-container">
-                                <h3 class="chart-title">Efficiency Comparison</h3>
-                                <div id="chart-performance" class="chart"></div>
+                            <div class="col-12 col-xl-7">
+                                <div class="card rounded-4 border-0 shadow-sm">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center justify-content-between mb-3">
+                                            <h6 class="mb-0 fw-bold">Efficiency Comparison</h6>
+                                            <span class="badge rounded-pill bg-warning bg-opacity-10 text-warning">Actual vs Design</span>
+                                        </div>
+                                        <div id="chart-performance" style="min-height: 320px;"></div>
+                                    </div>
+                                </div>
                             </div>
-
-                            <!-- Energy Balance Donut Chart -->
-                            <div class="chart-container">
-                                <h3 class="chart-title">Energy Balance</h3>
-                                <div id="chart-energy-balance" class="chart"></div>
+                            <!-- Energy Balance Donut -->
+                            <div class="col-12 col-xl-5">
+                                <div class="card rounded-4 border-0 shadow-sm">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center justify-content-between mb-3">
+                                            <h6 class="mb-0 fw-bold">Energy Balance</h6>
+                                            <span class="badge rounded-pill bg-danger bg-opacity-10 text-danger">Heat Distribution</span>
+                                        </div>
+                                        <div id="chart-energy-balance" style="min-height: 320px;"></div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Detailed Results Tables -->
-                    <div class="details-section">
-                        <h2 class="section-heading">Detailed Results</h2>
-
-                        <!-- Expandable Sections -->
-                        <div class="accordion" id="results-accordion">
-
-                            <div class="accordion-item">
-                                <button class="accordion-header" data-target="fuel-data">
-                                    <i class="fas fa-flask"></i>
-                                    <span>Fuel Data</span>
-                                    <i class="fas fa-chevron-down"></i>
-                                </button>
-                                <div class="accordion-content" id="fuel-data">
-                                    <table class="results-table">
-                                        <thead>
-                                            <tr>
-                                                <th>Parameter</th>
-                                                <th>Value</th>
-                                                <th>Unit</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="table-fuel-data">
-                                            <!-- Populated by JS -->
-                                        </tbody>
-                                    </table>
+                    <div id="details-section" class="mb-4">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <i class="material-icons-outlined fire-section-icon">table_chart</i>
+                            <h5 class="mb-0 fw-bold">Detailed Results</h5>
+                        </div>
+                        <div class="row g-3">
+                            <!-- Fuel Data Table -->
+                            <div class="col-12 col-xl-6">
+                                <div class="card rounded-4 border-0 shadow-sm">
+                                    <div class="card-header bg-transparent">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <i class="fas fa-flask text-warning"></i>
+                                            <h6 class="mb-0 fw-bold">Fuel Data</h6>
+                                        </div>
+                                    </div>
+                                    <div class="card-body p-0">
+                                        <div class="table-responsive">
+                                            <table class="table table-hover mb-0 align-middle">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Parameter</th>
+                                                        <th>Value</th>
+                                                        <th>Unit</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="table-fuel-data">
+                                                    <!-- Populated by JS -->
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-
-                            <div class="accordion-item">
-                                <button class="accordion-header" data-target="performance-data">
-                                    <i class="fas fa-chart-bar"></i>
-                                    <span>Heater Performance</span>
-                                    <i class="fas fa-chevron-down"></i>
-                                </button>
-                                <div class="accordion-content" id="performance-data">
-                                    <table class="results-table">
-                                        <thead>
-                                            <tr>
-                                                <th>Parameter</th>
-                                                <th>Value</th>
-                                                <th>Unit</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="table-performance-data">
-                                            <!-- Populated by JS -->
-                                        </tbody>
-                                    </table>
+                            <!-- Performance Data Table -->
+                            <div class="col-12 col-xl-6">
+                                <div class="card rounded-4 border-0 shadow-sm">
+                                    <div class="card-header bg-transparent">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <i class="fas fa-chart-bar text-danger"></i>
+                                            <h6 class="mb-0 fw-bold">Heater Performance</h6>
+                                        </div>
+                                    </div>
+                                    <div class="card-body p-0">
+                                        <div class="table-responsive">
+                                            <table class="table table-hover mb-0 align-middle">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Parameter</th>
+                                                        <th>Value</th>
+                                                        <th>Unit</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="table-performance-data">
+                                                    <!-- Populated by JS -->
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-
                         </div>
                     </div>
 
-                </div>
+                </div><!-- end results-content -->
 
-            </section>
+            </div><!-- end results -->
 
-        </main>
+        </div><!-- end main-content -->
+    </main>
+    <!--end main wrapper-->
 
-        <!-- AI Chatbot Panel (slides in from right) -->
-        <aside class="chat-panel" id="chat-panel">
-            <div class="chat-header">
-                <div class="chat-title">
-                    <i class="fas fa-robot"></i>
-                    <span>AI Assistant</span>
-                </div>
-                <button id="close-chat" class="btn-icon">
-                    <i class="fas fa-times"></i>
-                </button>
+    <!--start overlay-->
+    <div class="overlay btn-toggle"></div>
+    <!--end overlay-->
+
+    <!-- AI Chatbot Panel (Offcanvas) -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="chat-panel" style="width: 420px;">
+        <div class="offcanvas-header border-bottom">
+            <div class="d-flex align-items-center gap-2">
+                <i class="fas fa-robot text-warning"></i>
+                <h5 class="offcanvas-title mb-0 fw-bold">AI Assistant</h5>
             </div>
-
-            <div class="chat-messages" id="chat-messages">
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close" id="close-chat"></button>
+        </div>
+        <div class="offcanvas-body p-0 d-flex flex-column">
+            <div class="chat-messages flex-grow-1 p-3" id="chat-messages" style="overflow-y: auto;">
                 <!-- Welcome message -->
-                <div class="chat-message ai-message">
-                    <div class="message-avatar">
+                <div class="chat-message ai-message d-flex gap-2 mb-3">
+                    <div class="chat-avatar">
                         <i class="fas fa-robot"></i>
                     </div>
-                    <div class="message-content">
+                    <div class="chat-bubble">
                         <p>Hello! I'm your AI assistant for heater efficiency calculations.</p>
                         <p>I can help you:</p>
                         <ul>
@@ -315,49 +588,64 @@
                             <li>Explain results</li>
                             <li>Suggest optimizations</li>
                         </ul>
-                        <p>Try asking: <em>"Set fuel flow to 850 and stack temp to 240"</em></p>
+                        <p class="mb-0">Try: <em class="text-warning">"Set fuel flow to 850 and stack temp to 240"</em></p>
                     </div>
                 </div>
             </div>
 
-            <div class="chat-input-container">
-                <input
-                    type="text"
-                    id="chat-input"
-                    class="chat-input"
-                    placeholder="Ask me anything..."
-                    autocomplete="off"
-                />
-                <button id="chat-send" class="btn-send">
-                    <i class="fas fa-paper-plane"></i>
+            <!-- Action Preview -->
+            <div class="action-preview border-top p-3" id="action-preview" style="display: none;">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <small class="text-secondary">Actions to execute:</small>
+                    <button id="preview-cancel" class="btn btn-sm btn-link text-danger p-0">Cancel</button>
+                </div>
+                <div class="preview-actions mb-2" id="preview-actions-list"></div>
+                <button id="preview-execute" class="btn fire-btn-primary btn-sm w-100 rounded-5">
+                    <i class="fas fa-play me-1"></i> Execute
                 </button>
             </div>
 
-            <!-- Action Preview (shows what AI will do) -->
-            <div class="action-preview" id="action-preview" style="display: none;">
-                <div class="preview-header">
-                    <span>Actions to execute:</span>
-                    <button id="preview-cancel" class="btn-text">Cancel</button>
+            <!-- Chat Input -->
+            <div class="chat-input-area border-top p-3">
+                <div class="input-group">
+                    <input type="text" id="chat-input" class="form-control rounded-start-5" placeholder="Ask me anything..." autocomplete="off">
+                    <button id="chat-send" class="btn fire-btn-primary rounded-end-5">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
                 </div>
-                <div class="preview-actions" id="preview-actions-list">
-                    <!-- Actions list -->
-                </div>
-                <button id="preview-execute" class="btn btn-primary">
-                    <i class="fas fa-play"></i>
-                    Execute
-                </button>
             </div>
-        </aside>
-
-        <!-- Floating Chat Button (mobile) -->
-        <button id="chat-fab" class="chat-fab">
-            <i class="fas fa-robot"></i>
-            <span class="notification-dot"></span>
-        </button>
-
+        </div>
     </div>
 
-    <!-- Main JavaScript Module -->
+    <!-- Floating Chat Button (mobile) -->
+    <button id="chat-fab" class="chat-fab d-md-none">
+        <i class="fas fa-robot"></i>
+    </button>
+
+    <!-- Page Footer -->
+    <footer class="page-footer">
+        <p class="mb-0">Heater Efficiency Calculator v2.0 | 406 Formulas | 100% Accuracy</p>
+    </footer>
+
+    <!-- Vendor JS -->
+    <script src="/vendor/js/bootstrap.bundle.min.js"></script>
+    <script src="/vendor/js/jquery.min.js"></script>
+    <script src="/vendor/plugins/perfect-scrollbar/js/perfect-scrollbar.js"></script>
+    <script src="/vendor/plugins/metismenu/metisMenu.min.js"></script>
+    <script src="/vendor/plugins/simplebar/js/simplebar.min.js"></script>
+    <script src="/vendor/plugins/apexchart/apexcharts.min.js"></script>
+    <script src="/vendor/js/maxton-layout.js"></script>
+
+    <!-- Helper: scroll to section -->
+    <script>
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+
+    <!-- Main Application Module (Vite-processed) -->
     <script type="module" src="/src/main.js"></script>
 </body>
+
 </html>

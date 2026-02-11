@@ -1,5 +1,6 @@
 /**
  * UI Manager - Handles all UI interactions and rendering
+ * Updated for Maxton template with ApexCharts
  */
 
 import { INPUT_METADATA, DEFAULT_INPUTS } from '../data/defaults.js';
@@ -46,6 +47,8 @@ export class UIManager {
         this.form = null;
         this.resultsContainer = null;
         this.toastContainer = null;
+        this.performanceChart = null;
+        this.energyChart = null;
     }
 
     /**
@@ -63,6 +66,9 @@ export class UIManager {
         // Generate input fields
         this.generateInputFields();
 
+        // Create fire particles
+        this.createFireParticles();
+
         console.log('UIManager: Initialized');
     }
 
@@ -77,7 +83,7 @@ export class UIManager {
     }
 
     /**
-     * Generate input fields from metadata
+     * Generate input fields from metadata into the new card structure
      */
     generateInputFields() {
         INPUT_METADATA.forEach(field => {
@@ -85,16 +91,17 @@ export class UIManager {
             if (!container) return;
 
             const fieldDiv = document.createElement('div');
-            fieldDiv.className = 'input-field';
+            fieldDiv.className = 'heater-input-field';
             fieldDiv.innerHTML = `
-                <label for="${field.name}" title="${field.description}">
-                    ${field.label}
-                    ${field.unit ? `<span class="unit">(${field.unit})</span>` : ''}
+                <label for="${field.name}">
+                    <span title="${field.description}">${field.label}</span>
+                    ${field.unit ? `<span class="input-unit">${field.unit}</span>` : ''}
                 </label>
                 <input
                     type="number"
                     id="${field.name}"
                     name="${field.name}"
+                    class="form-control form-control-sm"
                     min="${field.min}"
                     max="${field.max}"
                     step="${field.step}"
@@ -104,6 +111,24 @@ export class UIManager {
             `;
             container.appendChild(fieldDiv);
         });
+    }
+
+    /**
+     * Create fire particle elements for background animation
+     */
+    createFireParticles() {
+        const container = document.getElementById('fire-particles');
+        if (!container) return;
+
+        const particleCount = 15;
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'fire-particle';
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.animationDelay = `${Math.random() * 4}s`;
+            particle.style.animationDuration = `${3 + Math.random() * 3}s`;
+            container.appendChild(particle);
+        }
     }
 
     /**
@@ -145,7 +170,7 @@ export class UIManager {
         // Update KPI cards with animation
         this.updateKPIs(results.kpis);
 
-        // Update charts
+        // Update charts (ApexCharts)
         this.updateCharts(results.charts, results.kpis);
 
         // Update tables
@@ -171,148 +196,256 @@ export class UIManager {
 
         Object.entries(kpiElements).forEach(([id, value]) => {
             const el = document.getElementById(id);
+            if (!el) return;
             el.textContent = value.toFixed(2);
             // Add a brief highlight animation
-            el.closest('.kpi-card').classList.add('kpi-updated');
-            setTimeout(() => el.closest('.kpi-card').classList.remove('kpi-updated'), 600);
+            const card = el.closest('.kpi-card');
+            if (card) {
+                card.classList.add('kpi-updated');
+                setTimeout(() => card.classList.remove('kpi-updated'), 600);
+            }
         });
     }
 
     /**
-     * Update Plotly.js charts
+     * Update ApexCharts
      */
-    async updateCharts(chartsData, kpis) {
+    updateCharts(chartsData, kpis) {
         try {
-            const Plotly = await import('plotly.js-dist-min');
+            // Check if ApexCharts is loaded globally
+            if (typeof ApexCharts === 'undefined') {
+                console.warn('ApexCharts not loaded, skipping charts');
+                return;
+            }
 
-            // Performance comparison bar chart
-            this.renderPerformanceChart(Plotly.default, chartsData.performance, kpis);
-
-            // Energy balance pie/donut chart
-            this.renderEnergyBalanceChart(Plotly.default, chartsData.energy_balance);
+            this.renderPerformanceChart(chartsData.performance, kpis);
+            this.renderEnergyBalanceChart(chartsData.energy_balance);
 
         } catch (error) {
-            console.warn('Plotly.js not available, skipping charts:', error.message);
+            console.warn('Chart rendering error:', error.message);
         }
     }
 
     /**
-     * Render performance comparison bar chart
+     * Render performance comparison bar chart with ApexCharts
      */
-    renderPerformanceChart(Plotly, performanceData, kpis) {
+    renderPerformanceChart(performanceData, kpis) {
         const chartEl = document.getElementById('chart-performance');
+        if (!chartEl) return;
 
         const categories = ['Thermal Eff.', 'Fuel Eff.', 'Excess Air', 'GHG Rate'];
         const actualValues = [
-            kpis.thermal_efficiency,
-            kpis.fuel_efficiency,
-            kpis.excess_air,
-            kpis.ghg_rate
+            parseFloat(kpis.thermal_efficiency.toFixed(2)),
+            parseFloat(kpis.fuel_efficiency.toFixed(2)),
+            parseFloat(kpis.excess_air.toFixed(2)),
+            parseFloat(kpis.ghg_rate.toFixed(2))
         ];
         const designValues = [87.0, 87.5, 20.0, 1.8];
 
-        const traces = [
-            {
-                x: categories,
-                y: actualValues,
-                name: 'Actual',
-                type: 'bar',
-                marker: {
-                    color: ['#ff6b6b', '#4fc3f7', '#81c784', '#ba68c8'],
-                    line: { width: 1, color: 'rgba(255,255,255,0.3)' }
+        const options = {
+            series: [
+                {
+                    name: 'Actual',
+                    data: actualValues
                 },
-                text: actualValues.map(v => v.toFixed(2)),
-                textposition: 'outside',
-                textfont: { color: '#eaeaea', size: 12 }
-            },
-            {
-                x: categories,
-                y: designValues,
-                name: 'Design',
+                {
+                    name: 'Design',
+                    data: designValues
+                }
+            ],
+            chart: {
                 type: 'bar',
-                marker: {
-                    color: 'rgba(255,255,255,0.15)',
-                    line: { width: 1, color: 'rgba(255,255,255,0.3)' }
-                },
-                text: designValues.map(v => v.toFixed(1)),
-                textposition: 'outside',
-                textfont: { color: '#b0bec5', size: 11 }
-            }
-        ];
-
-        const layout = {
-            barmode: 'group',
-            paper_bgcolor: 'transparent',
-            plot_bgcolor: 'transparent',
-            font: { color: '#b0bec5', family: 'Roboto, sans-serif' },
-            margin: { t: 30, b: 50, l: 50, r: 20 },
-            legend: {
-                orientation: 'h',
-                y: -0.15,
-                font: { size: 11 }
+                height: 300,
+                toolbar: { show: false },
+                background: 'transparent',
+                fontFamily: 'Noto Sans, sans-serif'
             },
-            yaxis: {
-                gridcolor: 'rgba(79, 195, 247, 0.1)',
-                zerolinecolor: 'rgba(79, 195, 247, 0.2)'
+            plotOptions: {
+                bar: {
+                    horizontal: false,
+                    columnWidth: '50%',
+                    borderRadius: 6,
+                    borderRadiusApplication: 'end'
+                }
+            },
+            dataLabels: {
+                enabled: true,
+                style: {
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    colors: ['#e6edf3']
+                },
+                offsetY: -5
+            },
+            colors: ['#ff6b35', 'rgba(255,255,255,0.15)'],
+            stroke: {
+                show: true,
+                width: 1,
+                colors: ['transparent']
             },
             xaxis: {
-                tickfont: { size: 11 }
+                categories: categories,
+                labels: {
+                    style: {
+                        colors: '#8b949e',
+                        fontSize: '11px'
+                    }
+                }
+            },
+            yaxis: {
+                labels: {
+                    style: {
+                        colors: '#8b949e',
+                        fontSize: '11px'
+                    }
+                }
+            },
+            fill: {
+                type: 'gradient',
+                gradient: {
+                    shade: 'dark',
+                    type: 'vertical',
+                    shadeIntensity: 0.3,
+                    gradientToColors: ['#ff4500'],
+                    inverseColors: false,
+                    opacityFrom: 1,
+                    opacityTo: 0.8,
+                    stops: [0, 100]
+                }
+            },
+            grid: {
+                borderColor: 'rgba(255,255,255,0.05)',
+                strokeDashArray: 3
+            },
+            legend: {
+                position: 'top',
+                horizontalAlign: 'right',
+                labels: {
+                    colors: '#8b949e'
+                },
+                markers: {
+                    size: 8,
+                    shape: 'circle'
+                }
+            },
+            tooltip: {
+                theme: 'dark',
+                y: {
+                    formatter: (val) => val.toFixed(2)
+                }
+            },
+            theme: {
+                mode: 'dark'
             }
         };
 
-        Plotly.newPlot(chartEl, traces, layout, {
-            responsive: true,
-            displayModeBar: false
-        });
+        // Destroy existing chart if any
+        if (this.performanceChart) {
+            this.performanceChart.destroy();
+        }
+
+        this.performanceChart = new ApexCharts(chartEl, options);
+        this.performanceChart.render();
     }
 
     /**
-     * Render energy balance donut chart
+     * Render energy balance donut chart with ApexCharts
      */
-    renderEnergyBalanceChart(Plotly, energyData) {
+    renderEnergyBalanceChart(energyData) {
         const chartEl = document.getElementById('chart-energy-balance');
+        if (!chartEl) return;
 
         const labels = energyData.map(d => d.name);
         const values = energyData.map(d => parseFloat(d.value));
-        const colors = ['#4fc3f7', '#ff6b6b', '#ffb74d', '#81c784'];
 
-        const trace = {
-            labels,
-            values,
-            type: 'pie',
-            hole: 0.5,
-            marker: {
-                colors,
-                line: { width: 2, color: '#1a1a2e' }
+        const options = {
+            series: values,
+            chart: {
+                type: 'donut',
+                height: 300,
+                background: 'transparent',
+                fontFamily: 'Noto Sans, sans-serif'
             },
-            textinfo: 'label+percent',
-            textfont: { color: '#eaeaea', size: 12 },
-            hoverinfo: 'label+value+percent',
-            direction: 'clockwise',
-            sort: false
-        };
-
-        const layout = {
-            paper_bgcolor: 'transparent',
-            font: { color: '#b0bec5', family: 'Roboto, sans-serif' },
-            margin: { t: 20, b: 20, l: 20, r: 20 },
-            showlegend: true,
+            labels: labels,
+            colors: ['#ff6b35', '#ef5350', '#ffa726', '#66bb6a'],
+            stroke: {
+                width: 2,
+                colors: ['#0d1117']
+            },
+            plotOptions: {
+                pie: {
+                    donut: {
+                        size: '60%',
+                        labels: {
+                            show: true,
+                            name: {
+                                show: true,
+                                fontSize: '14px',
+                                color: '#e6edf3'
+                            },
+                            value: {
+                                show: true,
+                                fontSize: '22px',
+                                fontWeight: 700,
+                                color: '#ff6b35',
+                                formatter: (val) => parseFloat(val).toFixed(1) + '%'
+                            },
+                            total: {
+                                show: true,
+                                label: 'Energy',
+                                fontSize: '12px',
+                                color: '#8b949e',
+                                formatter: () => 'Balance'
+                            }
+                        }
+                    }
+                }
+            },
+            dataLabels: {
+                enabled: true,
+                formatter: (val) => val.toFixed(1) + '%',
+                style: {
+                    fontSize: '12px',
+                    fontWeight: 600,
+                    colors: ['#e6edf3']
+                },
+                dropShadow: {
+                    enabled: true,
+                    top: 1,
+                    left: 1,
+                    blur: 3,
+                    opacity: 0.5
+                }
+            },
             legend: {
-                orientation: 'h',
-                y: -0.1,
-                font: { size: 11 }
+                position: 'bottom',
+                horizontalAlign: 'center',
+                labels: {
+                    colors: '#8b949e'
+                },
+                markers: {
+                    size: 8,
+                    shape: 'circle'
+                }
             },
-            annotations: [{
-                text: 'Energy<br>Balance',
-                showarrow: false,
-                font: { size: 14, color: '#4fc3f7' }
-            }]
+            tooltip: {
+                theme: 'dark',
+                y: {
+                    formatter: (val) => val.toFixed(1) + '%'
+                }
+            },
+            theme: {
+                mode: 'dark'
+            }
         };
 
-        Plotly.newPlot(chartEl, [trace], layout, {
-            responsive: true,
-            displayModeBar: false
-        });
+        // Destroy existing chart if any
+        if (this.energyChart) {
+            this.energyChart.destroy();
+        }
+
+        this.energyChart = new ApexCharts(chartEl, options);
+        this.energyChart.render();
     }
 
     /**
@@ -321,35 +454,39 @@ export class UIManager {
     updateTables(results) {
         // Fuel data table
         const fuelDataTable = document.getElementById('table-fuel-data');
-        fuelDataTable.innerHTML = Object.entries(results.fuel_data)
-            .map(([key, value]) => {
-                const label = FUEL_DATA_LABELS[key] || key.replace(/_/g, ' ');
-                const unit = FUEL_DATA_UNITS[key] || '-';
-                const formatted = typeof value === 'number' ? this.formatNumber(value) : value;
-                return `
-                    <tr>
-                        <td>${label}</td>
-                        <td>${formatted}</td>
-                        <td>${unit}</td>
-                    </tr>
-                `;
-            }).join('');
+        if (fuelDataTable) {
+            fuelDataTable.innerHTML = Object.entries(results.fuel_data)
+                .map(([key, value]) => {
+                    const label = FUEL_DATA_LABELS[key] || key.replace(/_/g, ' ');
+                    const unit = FUEL_DATA_UNITS[key] || '-';
+                    const formatted = typeof value === 'number' ? this.formatNumber(value) : value;
+                    return `
+                        <tr>
+                            <td>${label}</td>
+                            <td>${formatted}</td>
+                            <td>${unit}</td>
+                        </tr>
+                    `;
+                }).join('');
+        }
 
         // Performance data table
         const perfDataTable = document.getElementById('table-performance-data');
-        perfDataTable.innerHTML = Object.entries(results.performance)
-            .map(([key, value]) => {
-                const label = PERFORMANCE_LABELS[key] || key.replace(/_/g, ' ');
-                const unit = PERFORMANCE_UNITS[key] || '-';
-                const formatted = typeof value === 'number' ? this.formatNumber(value) : value;
-                return `
-                    <tr>
-                        <td>${label}</td>
-                        <td>${formatted}</td>
-                        <td>${unit}</td>
-                    </tr>
-                `;
-            }).join('');
+        if (perfDataTable) {
+            perfDataTable.innerHTML = Object.entries(results.performance)
+                .map(([key, value]) => {
+                    const label = PERFORMANCE_LABELS[key] || key.replace(/_/g, ' ');
+                    const unit = PERFORMANCE_UNITS[key] || '-';
+                    const formatted = typeof value === 'number' ? this.formatNumber(value) : value;
+                    return `
+                        <tr>
+                            <td>${label}</td>
+                            <td>${formatted}</td>
+                            <td>${unit}</td>
+                        </tr>
+                    `;
+                }).join('');
+        }
     }
 
     /**
@@ -368,8 +505,15 @@ export class UIManager {
      */
     showCalculationLoading() {
         const btn = document.getElementById('calculate-btn');
-        btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Calculating...';
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Calculating...';
+        }
+        const btnMobile = document.getElementById('calculate-btn-mobile');
+        if (btnMobile) {
+            btnMobile.disabled = true;
+            btnMobile.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Calculating...';
+        }
     }
 
     /**
@@ -377,8 +521,15 @@ export class UIManager {
      */
     hideCalculationLoading() {
         const btn = document.getElementById('calculate-btn');
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fas fa-calculator"></i> Calculate';
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-calculator me-1"></i> Calculate';
+        }
+        const btnMobile = document.getElementById('calculate-btn-mobile');
+        if (btnMobile) {
+            btnMobile.disabled = false;
+            btnMobile.innerHTML = '<i class="fas fa-calculator me-1"></i> Calculate';
+        }
     }
 
     /**
@@ -403,7 +554,7 @@ export class UIManager {
         console.log(`[${type.toUpperCase()}]`, message);
 
         const toast = document.createElement('div');
-        toast.className = `toast toast-${type}`;
+        toast.className = `toast-notification toast-${type}`;
 
         const icons = {
             success: 'fa-check-circle',
@@ -433,6 +584,9 @@ export class UIManager {
      * Scroll to results section
      */
     scrollToResults() {
-        this.resultsContainer.scrollIntoView({ behavior: 'smooth' });
+        const resultsContent = document.getElementById('results-content');
+        if (resultsContent) {
+            resultsContent.scrollIntoView({ behavior: 'smooth' });
+        }
     }
 }

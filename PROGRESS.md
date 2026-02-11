@@ -4,13 +4,25 @@
 Transform the existing Streamlit heater efficiency calculator into a stunning showcase web application with AI chatbot assistant. This proof-of-concept will demonstrate how technical engineering tools can be elevated into impressive presentation-ready applications for stakeholders (including "prime minister worthy" demos).
 
 ## Current Status
-**Phase:** Phase 2 - UI Integration Complete
-**Week:** Week 3 - UI Integration
-**Progress:** 100% complete ✅
+**Phase:** Phase 3 - Beautiful UI with Maxton Template
+**Week:** Week 4 - Premium UI Integration
+**Progress:** UI Redesign Complete ✅
 **Last Updated:** 2026-02-11
 
 ### What's Working
 ✅ Project structure and build system (Vite)
+✅ **Maxton Bootstrap 5 Dark Theme** (premium template)
+✅ **Fire-themed UI** with orange/red gradient accents
+✅ Sidebar navigation with MetisMenu (Input Parameters, Results, Tools)
+✅ Collapsible input cards (Operation Data, Fuel Gas, Trends, CEMS, Constants)
+✅ **ApexCharts** (replaced Plotly.js - bar chart + donut chart)
+✅ KPI cards with gradient icon badges and glow effects
+✅ Detailed results tables with monospace values
+✅ Fire particle background animation
+✅ Custom loading screen with fire animation
+✅ Toast notifications with glassmorphism
+✅ Bootstrap offcanvas AI chat panel
+✅ Responsive design (mobile-friendly)
 ✅ HTML structure with responsive layout
 ✅ SCSS styling with dark industrial theme
 ✅ Input metadata system (43 parameters)
@@ -32,8 +44,9 @@ Transform the existing Streamlit heater efficiency calculator into a stunning sh
 
 ### What's Not Working Yet
 ⚠️ AI chatbot (Week 6-8)
-⚠️ Visual animations (Week 7)
-⚠️ Beautiful UI polish with Darkone template (Week 4-5)
+⚠️ Visual AI animations (Week 7)
+⚠️ Fire/heater hero imagery and photos (Week 5)
+⚠️ Light theme polish (minor)
 
 ## Completed Work
 
@@ -282,20 +295,36 @@ tests/
 
 ## In-Progress Work
 
-### Week 3: UI Integration (100% Complete) ✅
+### Week 4: Premium UI Redesign (100% Complete) ✅
 **Status:** Complete
 **Completed:** 2026-02-11
 
-1. ✅ **Fixed Vite config** - Updated manualChunks to reference actual engine files
-2. ✅ **End-to-end calculation flow** - Form → Engine → Results working
-3. ✅ **KPI cards** - Thermal Efficiency, Fuel Efficiency, Excess Air, GHG Rate
-4. ✅ **Plotly.js charts** - Efficiency Comparison bar chart, Energy Balance donut chart
-5. ✅ **Result tables** - Fuel Data & Heater Performance with proper labels and units
-6. ✅ **Toast notifications** - Replaced alert() with animated toast system
-7. ✅ **Energy balance fix** - Corrected calculation to sum to 100%
-8. ✅ **Number formatting** - Locale-aware formatting, scientific notation for small values
+**Template:** Maxton - Django Bootstrap 5 Admin Dashboard (Envato Elements)
+**Theme:** Custom fire theme (orange/red gradients on dark background)
 
-**Test Results (Default Inputs):**
+**What was done:**
+1. ✅ **Downloaded Maxton template** from Envato Elements
+2. ✅ **Copied static assets** to public/vendor/ (CSS, JS, plugins, fonts, images)
+3. ✅ **Rebuilt index.html** with Maxton layout (sidebar, header, main wrapper)
+4. ✅ **Replaced Plotly.js with ApexCharts** (bar chart + donut chart)
+5. ✅ **Fire-themed SCSS** - Custom gradients, glow effects, particle animations
+6. ✅ **Collapsible input cards** - Bootstrap collapse for 5 input sections
+7. ✅ **MetisMenu sidebar** - Navigation for inputs, results, and tools
+8. ✅ **KPI cards** - Gradient icon badges, glow bar accents
+9. ✅ **Bootstrap offcanvas** for AI chat panel (replaced custom panel)
+10. ✅ **Toast notifications** with glassmorphism backdrop blur
+11. ✅ **Fire particle background** - 15 animated particles
+12. ✅ **Custom loading screen** - Fire logo with gradient text animation
+13. ✅ **Removed Plotly.js dependency** - Reduced bundle size significantly
+
+**Technology Stack:**
+- Maxton Bootstrap 5.3.3 (CSS + JS)
+- ApexCharts (via Maxton's pre-built plugin)
+- MetisMenu + PerfectScrollbar + SimplerBar
+- Custom SCSS fire theme overrides
+- Vite build system (unchanged)
+
+**Test Results (Default Inputs) - All values match previous version:**
 ```
 KPIs:
   Thermal Efficiency: 87.56%
@@ -319,14 +348,20 @@ Performance:
 
 ---
 
+### Week 3: UI Integration (100% Complete) ✅
+**Status:** Complete
+**Completed:** 2026-02-11
+
+---
+
 ## Next Steps
 
-### Week 4-5: Beautiful UI Implementation
-1. Extract Darkone template from Envato
-2. Integrate industrial imagery
-3. Implement Plotly.js charts
-4. Add animations and transitions
-5. Polish responsive design
+### Week 5: UI Polish & Fire Imagery
+1. Add fire/heater hero imagery (photos from Envato Elements)
+2. Add more dazzling visual effects (glowing borders, animated gradients)
+3. Polish light theme support
+4. Add responsive fine-tuning
+5. Performance optimization
 
 ### Week 6-8: AI Chatbot
 1. Set up Vercel serverless function
@@ -350,6 +385,12 @@ Performance:
 - `src/engine/translator.js` - Formula translator
 - `src/engine/dependency-resolver.js` - Topological sort
 - `tests/test-engine.js` - Test suite
+
+### Premium Resources
+- **Envato Elements (Premium)**: https://elements.envato.com/
+  - Use for stock photos, templates, graphics, fonts, videos, sound effects
+  - Already downloaded: Maxton Bootstrap 5 Admin Dashboard Template
+  - Next: Fire/heater imagery, industrial photos for hero sections
 
 ### Architecture Notes
 **Calculation Flow:**
@@ -399,6 +440,12 @@ Performance:
 ### No Current Blockers
 All systems operational! Ready for next phase.
 
+### Available Resources
+- **Envato Elements Premium Account**: https://elements.envato.com/
+  - Templates, stock photos, graphics, fonts, videos, sound effects
+  - Use for fire/heater imagery, stock photos, additional UI components
+  - Already used: Maxton Bootstrap 5 Admin Dashboard Template
+
 ---
 
 ## Open Questions
@@ -417,14 +464,15 @@ All systems operational! Ready for next phase.
 | 1 | Setup | Project initialized, test data ready | ✅ Complete |
 | 2-3 | Calculations | 406 formulas ported, 100% accuracy | ✅ Complete |
 | 3 | UI Integration | Engine connected to UI, charts, tables | ✅ Complete |
-| 4-5 | UI | Beautiful Darkone interface complete | ⬜ Not Started |
+| 4 | UI | Maxton template + fire theme integration | ✅ Complete |
+| 5 | UI | Fire imagery, polish, animations | ⬜ Not Started |
 | 6-8 | AI | Chatbot with visual animations working | ⬜ Not Started |
 | 9 | Polish | Optimized, responsive, professional | ⬜ Not Started |
 | 10 | Testing | All tests passing, validated | ⬜ Not Started |
 | 11 | Deploy | Live on Vercel, documented | ⬜ Not Started |
 
-**Overall Progress: ~36% complete (Week 3 of 11)**
-**Status:** 🟢 **Ahead of Schedule! UI Integration done!**
+**Overall Progress: ~45% complete (Week 4 of 11)**
+**Status:** 🟢 **Ahead of Schedule! Premium UI with Maxton template done!**
 
 ---
 
@@ -452,32 +500,35 @@ All systems operational! Ready for next phase.
 ---
 
 **Next Session TODO:**
-1. 🎯 **NEXT SESSION: Week 4-5 - Beautiful UI with Darkone Template**
-   - Extract Darkone template from Envato
-   - Integrate industrial imagery
-   - Polish responsive design
-   - Add animations and transitions
-   - Improve light theme support
+1. 🎯 **NEXT SESSION: Week 5 - Fire Imagery & Visual Polish**
+   - Download fire/heater photos from Envato Elements
+   - Add hero section with heater imagery
+   - Add more glowing/neon effects
+   - Polish light theme
+   - Fine-tune responsive design
 
 **Git Status:**
 - Branch: `main`
-- Last commit: "feat: complete UI integration with charts and toast notifications"
+- Last commit: "feat: premium UI redesign with Maxton template and fire theme"
 
 ---
 
 **🎉 MAJOR MILESTONE ACHIEVED! 🎉**
 
-Week 3 (UI Integration) is **100% COMPLETE!**
+Week 4 (Premium UI Redesign) is **100% COMPLETE!**
 
 **What We Accomplished This Session:**
-- ✅ Fixed Vite config (manualChunks referenced wrong files)
-- ✅ Full end-to-end calculation flow working
-- ✅ Plotly.js bar chart (Actual vs Design comparison)
-- ✅ Plotly.js donut chart (Energy Balance breakdown)
-- ✅ KPI cards with animated updates
-- ✅ Result tables with proper labels and engineering units
-- ✅ Toast notification system (no more ugly alerts)
-- ✅ Energy balance calculation fixed (sums to 100%)
-- ✅ Number formatting (locale-aware, scientific notation)
+- ✅ Downloaded Maxton Bootstrap 5 Admin template from Envato Elements
+- ✅ Integrated Maxton's dark theme layout (sidebar, header, cards)
+- ✅ Custom fire-themed SCSS (orange/red gradients, glow effects)
+- ✅ Replaced Plotly.js with ApexCharts (smaller, better dark theme support)
+- ✅ MetisMenu sidebar navigation
+- ✅ Collapsible input cards with Bootstrap collapse
+- ✅ KPI cards with gradient icon badges
+- ✅ Fire particle background animation
+- ✅ Custom loading screen with fire logo
+- ✅ Bootstrap offcanvas for AI chat panel
+- ✅ Glassmorphism toast notifications
+- ✅ All 406 formulas still calculating at 100% accuracy
 
-**Ready for Week 4-5:** Beautiful UI with Darkone template!
+**Ready for Week 5:** Fire imagery and visual polish!

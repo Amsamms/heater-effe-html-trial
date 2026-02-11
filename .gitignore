@@ -32,3 +32,12 @@ coverage/
 
 # Vercel
 .vercel
+
+# Playwright MCP
+.playwright-mcp/
+
+# Screenshots
+*.png
+
+# Template source (already extracted to public/vendor/)
+templates/

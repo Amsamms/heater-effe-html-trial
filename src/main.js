@@ -1,6 +1,7 @@
 /**
  * Heater Efficiency Calculator - Main Entry Point
  * Author: Ahmed Mohamed Sabri
+ * Updated for Maxton template with fire theme
  */
 
 // Import styles
@@ -65,43 +66,70 @@ async function initializeApp() {
  * Set up event listeners
  */
 function setupEventListeners() {
-    // Form submission
+    // Calculate button (header)
+    const calculateBtn = document.getElementById('calculate-btn');
+    if (calculateBtn) {
+        calculateBtn.addEventListener('click', handleCalculate);
+    }
+
+    // Calculate button (mobile)
+    const calculateBtnMobile = document.getElementById('calculate-btn-mobile');
+    if (calculateBtnMobile) {
+        calculateBtnMobile.addEventListener('click', handleCalculate);
+    }
+
+    // Form submission (prevent default)
     const form = document.getElementById('heater-input-form');
-    form.addEventListener('submit', handleCalculate);
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            handleCalculate(e);
+        });
+    }
 
     // Load defaults button
     const loadDefaultsBtn = document.getElementById('load-defaults');
-    loadDefaultsBtn.addEventListener('click', loadDefaultInputs);
-
-    // Sidebar toggle
-    const toggleSidebarBtn = document.getElementById('toggle-sidebar');
-    toggleSidebarBtn.addEventListener('click', toggleSidebar);
+    if (loadDefaultsBtn) {
+        loadDefaultsBtn.addEventListener('click', loadDefaultInputs);
+    }
 
     // Theme toggle
     const toggleThemeBtn = document.getElementById('toggle-theme');
-    toggleThemeBtn.addEventListener('click', toggleTheme);
+    if (toggleThemeBtn) {
+        toggleThemeBtn.addEventListener('click', toggleTheme);
+    }
 
-    // Chat panel controls
+    // Chat panel controls - using Bootstrap offcanvas
     const openChatBtn = document.getElementById('open-chat');
-    const closeChatBtn = document.getElementById('close-chat');
+    const navOpenChatBtn = document.getElementById('nav-open-chat');
     const chatFab = document.getElementById('chat-fab');
+    const chatPanel = document.getElementById('chat-panel');
 
-    openChatBtn.addEventListener('click', () => chatInterface.open());
-    closeChatBtn.addEventListener('click', () => chatInterface.close());
-    chatFab.addEventListener('click', () => chatInterface.open());
+    if (chatPanel) {
+        const bsOffcanvas = new bootstrap.Offcanvas(chatPanel);
 
-    // Accordion controls
-    setupAccordion();
+        if (openChatBtn) {
+            openChatBtn.addEventListener('click', () => bsOffcanvas.show());
+        }
+        if (navOpenChatBtn) {
+            navOpenChatBtn.addEventListener('click', () => bsOffcanvas.show());
+        }
+        if (chatFab) {
+            chatFab.addEventListener('click', () => bsOffcanvas.show());
+        }
+    }
 
     // Real-time input validation
-    form.addEventListener('input', handleInputChange);
+    if (form) {
+        form.addEventListener('input', handleInputChange);
+    }
 }
 
 /**
- * Handle form submission and calculation
+ * Handle calculation
  */
 async function handleCalculate(event) {
-    event.preventDefault();
+    if (event) event.preventDefault();
 
     console.log('📊 Starting calculation...');
 
@@ -162,62 +190,30 @@ function handleInputChange(event) {
         const max = parseFloat(input.max);
 
         if (value < min || value > max) {
-            input.classList.add('invalid');
+            input.classList.add('is-invalid');
         } else {
-            input.classList.remove('invalid');
+            input.classList.remove('is-invalid');
         }
     }
-}
-
-/**
- * Toggle sidebar visibility (mobile)
- */
-function toggleSidebar() {
-    const sidebar = document.getElementById('sidebar');
-    sidebar.classList.toggle('collapsed');
 }
 
 /**
  * Toggle theme (dark/light)
  */
 function toggleTheme() {
-    const body = document.body;
+    const html = document.documentElement;
+    const currentTheme = html.getAttribute('data-bs-theme');
     const icon = document.querySelector('#toggle-theme i');
 
-    body.classList.toggle('light-theme');
-
-    if (body.classList.contains('light-theme')) {
-        icon.className = 'fas fa-sun';
+    if (currentTheme === 'dark') {
+        html.setAttribute('data-bs-theme', 'light');
+        if (icon) icon.textContent = 'light_mode';
         localStorage.setItem('theme', 'light');
     } else {
-        icon.className = 'fas fa-moon';
+        html.setAttribute('data-bs-theme', 'dark');
+        if (icon) icon.textContent = 'dark_mode';
         localStorage.setItem('theme', 'dark');
     }
-}
-
-/**
- * Set up accordion behavior
- */
-function setupAccordion() {
-    const accordionHeaders = document.querySelectorAll('.accordion-header');
-
-    accordionHeaders.forEach(header => {
-        header.addEventListener('click', () => {
-            const targetId = header.dataset.target;
-            const content = document.getElementById(targetId);
-            const item = header.parentElement;
-
-            // Toggle active state
-            item.classList.toggle('active');
-
-            // Toggle content visibility with animation
-            if (item.classList.contains('active')) {
-                content.style.maxHeight = content.scrollHeight + 'px';
-            } else {
-                content.style.maxHeight = '0';
-            }
-        });
-    });
 }
 
 /**
@@ -225,14 +221,12 @@ function setupAccordion() {
  */
 function hideLoadingScreen() {
     const loadingScreen = document.getElementById('loading-screen');
-    const app = document.getElementById('app');
-
-    loadingScreen.style.opacity = '0';
-    setTimeout(() => {
-        loadingScreen.style.display = 'none';
-        app.style.display = 'block';
-        app.style.opacity = '1';
-    }, 500);
+    if (loadingScreen) {
+        loadingScreen.classList.add('hidden');
+        setTimeout(() => {
+            loadingScreen.style.display = 'none';
+        }, 600);
+    }
 }
 
 /**
@@ -240,17 +234,18 @@ function hideLoadingScreen() {
  */
 function showErrorScreen(error) {
     const loadingScreen = document.getElementById('loading-screen');
-    loadingScreen.innerHTML = `
-        <div class="error-content">
-            <i class="fas fa-exclamation-triangle"></i>
-            <h2>Initialization Failed</h2>
-            <p>${error.message}</p>
-            <button onclick="location.reload()" class="btn btn-primary">
-                <i class="fas fa-redo"></i>
-                Reload Application
-            </button>
-        </div>
-    `;
+    if (loadingScreen) {
+        loadingScreen.innerHTML = `
+            <div class="loading-content text-center">
+                <i class="fas fa-exclamation-triangle" style="font-size: 4rem; color: #ef5350;"></i>
+                <h3 class="mt-3" style="color: #ef5350;">Initialization Failed</h3>
+                <p class="text-secondary">${error.message}</p>
+                <button onclick="location.reload()" class="btn fire-btn-primary rounded-5 mt-3">
+                    <i class="fas fa-redo me-1"></i> Reload Application
+                </button>
+            </div>
+        `;
+    }
 }
 
 /**
@@ -259,9 +254,9 @@ function showErrorScreen(error) {
 function restoreThemePreference() {
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme === 'light') {
-        document.body.classList.add('light-theme');
+        document.documentElement.setAttribute('data-bs-theme', 'light');
         const icon = document.querySelector('#toggle-theme i');
-        if (icon) icon.className = 'fas fa-sun';
+        if (icon) icon.textContent = 'light_mode';
     }
 }
 

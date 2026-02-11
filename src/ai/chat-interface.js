@@ -19,14 +19,20 @@ export class ChatInterface {
     open() {
         console.log('ChatInterface: Opening chat panel');
         const panel = document.getElementById('chat-panel');
-        panel.classList.add('open');
+        if (panel && typeof bootstrap !== 'undefined') {
+            const offcanvas = bootstrap.Offcanvas.getOrCreateInstance(panel);
+            offcanvas.show();
+        }
         this.isOpen = true;
     }
 
     close() {
         console.log('ChatInterface: Closing chat panel');
         const panel = document.getElementById('chat-panel');
-        panel.classList.remove('open');
+        if (panel && typeof bootstrap !== 'undefined') {
+            const offcanvas = bootstrap.Offcanvas.getOrCreateInstance(panel);
+            offcanvas.hide();
+        }
         this.isOpen = false;
     }
 
