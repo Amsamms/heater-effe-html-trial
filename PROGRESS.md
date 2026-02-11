@@ -4,10 +4,10 @@
 Transform the existing Streamlit heater efficiency calculator into a stunning showcase web application with AI chatbot assistant. This proof-of-concept will demonstrate how technical engineering tools can be elevated into impressive presentation-ready applications for stakeholders (including "prime minister worthy" demos).
 
 ## Current Status
-**Phase:** Phase 1 - Foundation & Calculation Engine
-**Week:** Week 2-3 - Port Calculation Engine
+**Phase:** Phase 2 - UI Integration Complete
+**Week:** Week 3 - UI Integration
 **Progress:** 100% complete ✅
-**Last Updated:** 2026-02-10
+**Last Updated:** 2026-02-11
 
 ### What's Working
 ✅ Project structure and build system (Vite)
@@ -23,12 +23,17 @@ Transform the existing Streamlit heater efficiency calculator into a stunning sh
 ✅ Performance: 15ms for all calculations
 ✅ **20 test scenarios with 100% accuracy** 🎉
 ✅ Automated accuracy test suite
+✅ **Full UI integration - engine connected to form** 🎉
+✅ **Plotly.js charts - bar chart & donut chart** 🎉
+✅ **KPI cards with live calculation results**
+✅ **Detailed results tables with proper labels & units**
+✅ **Toast notification system (replaced alerts)**
+✅ **Energy balance calculation (Absorbed/Stack Loss/Radiation)**
 
 ### What's Not Working Yet
-⚠️ UI integration (engine not connected to form yet)
-⚠️ Plotly.js charts (not integrated)
 ⚠️ AI chatbot (Week 6-8)
 ⚠️ Visual animations (Week 7)
+⚠️ Beautiful UI polish with Darkone template (Week 4-5)
 
 ## Completed Work
 
@@ -277,25 +282,44 @@ tests/
 
 ## In-Progress Work
 
-### Week 3: UI Integration (Next Task)
-**Status:** Ready to begin
+### Week 3: UI Integration (100% Complete) ✅
+**Status:** Complete
+**Completed:** 2026-02-11
 
-1. ⏳ **Integrate with UI** (Task #9)
-   - Connect HeaterEngine to form submission
-   - Replace mock data with real calculations
-   - Update KPI cards with actual values
-   - Populate result tables
-   - Verify UI displays correctly
+1. ✅ **Fixed Vite config** - Updated manualChunks to reference actual engine files
+2. ✅ **End-to-end calculation flow** - Form → Engine → Results working
+3. ✅ **KPI cards** - Thermal Efficiency, Fuel Efficiency, Excess Air, GHG Rate
+4. ✅ **Plotly.js charts** - Efficiency Comparison bar chart, Energy Balance donut chart
+5. ✅ **Result tables** - Fuel Data & Heater Performance with proper labels and units
+6. ✅ **Toast notifications** - Replaced alert() with animated toast system
+7. ✅ **Energy balance fix** - Corrected calculation to sum to 100%
+8. ✅ **Number formatting** - Locale-aware formatting, scientific notation for small values
+
+**Test Results (Default Inputs):**
+```
+KPIs:
+  Thermal Efficiency: 87.56%
+  Fuel Efficiency: 88.07%
+  Excess Air: 22.43%
+  GHG Rate: 1.90 Ton CO₂/h
+
+Energy Balance:
+  Absorbed: 87.6%
+  Stack Loss: 10.9%
+  Radiation: 1.5%
+  Total: 100.0% ✅
+
+Performance:
+  Heater Liberated Heat: 7.98 Gcal/h
+  Absorbed Duty: 6.99 Gcal/h
+  Radiant Duty: 5.84 Gcal/h
+  Convection Duty: 1.15 Gcal/h
+  Flue Gas Flow: 11,975.89 Nm³/h
+```
 
 ---
 
 ## Next Steps
-
-### Immediate (Week 3)
-1. Integrate HeaterEngine with UI form
-2. Connect calculate button to engine
-3. Update result display with real data
-4. Test UI with different scenarios
 
 ### Week 4-5: Beautiful UI Implementation
 1. Extract Darkone template from Envato
@@ -392,14 +416,15 @@ All systems operational! Ready for next phase.
 |------|-------|-------------|--------|
 | 1 | Setup | Project initialized, test data ready | ✅ Complete |
 | 2-3 | Calculations | 406 formulas ported, 100% accuracy | ✅ Complete |
+| 3 | UI Integration | Engine connected to UI, charts, tables | ✅ Complete |
 | 4-5 | UI | Beautiful Darkone interface complete | ⬜ Not Started |
 | 6-8 | AI | Chatbot with visual animations working | ⬜ Not Started |
 | 9 | Polish | Optimized, responsive, professional | ⬜ Not Started |
 | 10 | Testing | All tests passing, validated | ⬜ Not Started |
 | 11 | Deploy | Live on Vercel, documented | ⬜ Not Started |
 
-**Overall Progress: ~27% complete (Week 2.5 of 11)**
-**Status:** 🟢 **Ahead of Schedule! Week 2-3 done early!**
+**Overall Progress: ~36% complete (Week 3 of 11)**
+**Status:** 🟢 **Ahead of Schedule! UI Integration done!**
 
 ---
 
@@ -427,33 +452,32 @@ All systems operational! Ready for next phase.
 ---
 
 **Next Session TODO:**
-1. ✅ COMPLETED: Generated 20 test scenarios
-2. ✅ COMPLETED: Built automated comparison test (100% accuracy!)
-3. 🎯 **NEXT SESSION: Option 1 - UI Integration (Week 3)**
-   - Connect HeaterEngine to form submission
-   - Wire up calculate button to engine.calculate()
-   - Display real KPI results in dashboard cards
-   - Populate result tables with calculated values
-   - Test full user flow with different scenarios
+1. 🎯 **NEXT SESSION: Week 4-5 - Beautiful UI with Darkone Template**
+   - Extract Darkone template from Envato
+   - Integrate industrial imagery
+   - Polish responsive design
+   - Add animations and transitions
+   - Improve light theme support
 
 **Git Status:**
 - Branch: `main`
-- Commits: 6 (this session)
-- Last commit: "test: add accuracy validation with 100% pass rate"
-- Clean working tree
+- Last commit: "feat: complete UI integration with charts and toast notifications"
 
 ---
 
 **🎉 MAJOR MILESTONE ACHIEVED! 🎉**
 
-Week 2-3 (Calculation Engine) is **100% COMPLETE** - finished early!
+Week 3 (UI Integration) is **100% COMPLETE!**
 
-**What We Accomplished:**
-- ✅ 406 formulas ported from Python/Excel to JavaScript
-- ✅ Topological dependency resolution working perfectly
-- ✅ 20 comprehensive test scenarios generated
-- ✅ **100% accuracy validation** (exceeds 99.9% target!)
-- ✅ Average calculation time: 4.8ms (blazing fast!)
-- ✅ Zero errors across all test scenarios
+**What We Accomplished This Session:**
+- ✅ Fixed Vite config (manualChunks referenced wrong files)
+- ✅ Full end-to-end calculation flow working
+- ✅ Plotly.js bar chart (Actual vs Design comparison)
+- ✅ Plotly.js donut chart (Energy Balance breakdown)
+- ✅ KPI cards with animated updates
+- ✅ Result tables with proper labels and engineering units
+- ✅ Toast notification system (no more ugly alerts)
+- ✅ Energy balance calculation fixed (sums to 100%)
+- ✅ Number formatting (locale-aware, scientific notation)
 
-**Ready for Week 3:** UI Integration or jump ahead to Week 4 (Beautiful UI with Plotly.js)!
+**Ready for Week 4-5:** Beautiful UI with Darkone template!

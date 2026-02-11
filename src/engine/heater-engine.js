@@ -280,28 +280,23 @@ export class HeaterEngine {
      * @returns {Array} - Energy balance data
      */
     calculateEnergyBalance() {
-        const absorbed = this.outputValues.absorbed_duty || 0;
-        const liberated = this.outputValues.heater_librated_heat || 0;
+        const thermalEff = this.outputValues.thermal_efficiency || 0;
 
-        if (liberated === 0) {
+        if (thermalEff === 0) {
             return [
                 { name: 'Absorbed', value: 0 },
                 { name: 'Stack Loss', value: 0 },
-                { name: 'Radiation', value: 0 },
-                { name: 'Other', value: 0 }
+                { name: 'Radiation', value: 0 }
             ];
         }
 
-        const absorbedPercent = (absorbed / liberated * 100);
-        const stackLoss = 100 - this.outputValues.thermal_efficiency || 13.0;
         const radiation = parseFloat(this.inputValues.radiation_loss) || 1.5;
-        const other = 100 - absorbedPercent - stackLoss - radiation;
+        const stackLoss = 100 - thermalEff - radiation;
 
         return [
-            { name: 'Absorbed', value: absorbedPercent.toFixed(1) },
+            { name: 'Absorbed', value: thermalEff.toFixed(1) },
             { name: 'Stack Loss', value: stackLoss.toFixed(1) },
-            { name: 'Radiation', value: radiation.toFixed(1) },
-            { name: 'Other', value: other.toFixed(1) }
+            { name: 'Radiation', value: radiation.toFixed(1) }
         ];
     }
 

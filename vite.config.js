@@ -17,8 +17,10 @@ export default defineConfig({
         manualChunks: {
           'plotly': ['plotly.js-dist-min'],
           'engine': [
-            './src/engine/calculations.js',
-            './src/engine/formulas.js'
+            './src/engine/heater-engine.js',
+            './src/engine/formula-specs.js',
+            './src/engine/translator.js',
+            './src/engine/dependency-resolver.js'
           ],
           'ai': [
             './src/ai/visual-actions.js',
