@@ -1,247 +1,195 @@
-# 🔥 Heater Efficiency Calculator - Web Application
+# Heater Efficiency Calculator
 
-A stunning, AI-powered web application for calculating industrial heater efficiency. This project transforms a mature Streamlit calculator into a showcase-ready web application with visual AI interactions.
+An AI-powered web application for calculating industrial fired heater efficiency. Features 406 validated formulas, real-time performance analysis, and an intelligent chatbot that visually interacts with the interface.
 
-## ✨ Features
+**Live Demo:** [eprom-heater-ai-engineer.vercel.app](https://eprom-heater-ai-engineer-amsamms-projects.vercel.app)
 
-### Current (Week 1 - Foundation)
-- ✅ **Modern UI**: Dark industrial theme with responsive design
-- ✅ **43 Input Parameters**: Organized in 5 intuitive sections
-- ✅ **Interactive Form**: Real-time validation and smooth animations
-- ✅ **Modular Architecture**: Clean separation of concerns
+## Tech Stack
 
-### Coming Soon
-- 🔄 **406 Calculation Formulas**: Port from Python/Excel (Weeks 2-3)
-- 🔄 **Beautiful Visualizations**: Plotly.js charts and KPI cards (Weeks 4-5)
-- 🔄 **AI Chatbot Assistant**: Claude-powered with visual field filling (Weeks 6-8)
-- 🔄 **Visual Animations**: "Show, don't just do" AI interactions (Week 7)
-- 🔄 **Production Ready**: Optimized, tested, and deployed (Weeks 9-11)
+| Layer | Technology |
+|-------|-----------|
+| **Build Tool** | Vite 5 |
+| **UI Framework** | Bootstrap 5.3 (Maxton template) |
+| **Styling** | SCSS/Sass with custom fire theme |
+| **Charts** | ApexCharts |
+| **Language** | Vanilla JavaScript (ES Modules) |
+| **AI/LLM** | Claude API (Anthropic) via tool-use loop |
+| **Backend** | Vercel Serverless Functions |
+| **Hosting** | Vercel |
+| **Source Control** | GitHub |
 
-## 🚀 Quick Start
+No React, Vue, or Angular - pure vanilla JS for maximum performance.
 
-### Prerequisites
-- Node.js 18+ (Currently using v22.17.0)
-- npm or yarn
+## Features
 
-### Installation
+### Calculation Engine
+- **406 formulas** translated from Excel/Python to JavaScript
+- **100% accuracy** validated against 20 test scenarios
+- **~15ms** calculation time for all 406 formulas
+- Custom formula translator (Excel syntax to JS)
+- Topological dependency resolver (Kahn's algorithm)
 
-```bash
-# Clone the repository
-git clone <repository-url>
-cd heater_effe_html_trial
+### Input Parameters (43 fields in 5 sections)
+- **Operation Data** - Fuel flow, temperatures, O2 analyzer
+- **Fuel Gas Composition** - C1-C6+, N2, H2, CO, CO2, H2S
+- **Trends** - Burner/draft pressure, skin temperatures
+- **CEMS** - Emission monitoring (Dust, SOx, NOx, CO)
+- **Constants** - Sea level pressure, humidity, altitude, radiation loss
 
-# Install dependencies
-npm install --legacy-peer-deps
+### Key Performance Indicators
+- Thermal Efficiency (%)
+- Fuel Efficiency (%)
+- Excess Air (%)
+- GHG Rate (Ton CO2/h)
 
-# Start development server
-npm run dev
-```
+### AI Chatbot (EPROM AI Companion)
+- **Swappable LLM provider** - Claude now, Gemini/OpenAI/local LLM ready
+- **7 AI tools** - Fill inputs, trigger calculate, read results, load scenarios, scroll to sections, show insights
+- **Visual actions** - AI cursor animates to fields, types values character-by-character, clicks buttons
+- **7 scenario presets** - Design baseline, optimal, stress test, high/low efficiency, high excess air, rich fuel
+- **Analysis engine** - What-if analysis, sensitivity testing, anomaly detection
+- **Context-aware suggestions** - Quick action chips change based on app state
+- **Markdown rendering** - Code blocks, bold, italic, lists in chat messages
 
-The application will open at `http://localhost:5173`
+### UI/UX
+- Dark fire-themed design with orange/red gradients
+- Video background (oil refinery night scene)
+- Fire embers overlay with blend mode
+- Ambient fire sound with toggle
+- Collapsible input cards
+- Sidebar navigation with section scrolling
+- Responsive design (desktop + mobile)
+- Light/dark theme toggle
 
-### Available Scripts
-
-```bash
-npm run dev       # Start development server
-npm run build     # Build for production
-npm run preview   # Preview production build
-npm test          # Run test suite
-npm test:ui       # Run tests with UI
-```
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 heater_effe_html_trial/
-├── index.html                 # Main HTML entry point
-├── package.json               # Dependencies and scripts
-├── vite.config.js             # Vite build configuration
-├── src/
-│   ├── main.js                # Application entry point
-│   ├── styles/
-│   │   └── main.scss          # SCSS styling system
-│   ├── data/
-│   │   └── defaults.js        # Input metadata & defaults
-│   ├── engine/
-│   │   ├── heater-engine.js   # Calculation engine (placeholder)
-│   │   └── formulas.js        # 406 formulas (to be created)
-│   ├── components/
-│   │   └── ui-manager.js      # UI management & rendering
-│   └── ai/
-│       ├── chat-interface.js  # AI chat system (placeholder)
-│       └── visual-actions.js  # Visual animation executor (placeholder)
+├── index.html                          # Main HTML
+├── vite.config.js                      # Vite config with dev proxy
+├── vercel.json                         # Vercel deployment config
+├── package.json
 ├── api/
-│   └── chat.js                # Serverless AI endpoint (to be created)
+│   └── chat.js                         # Serverless function (Claude API proxy)
+├── src/
+│   ├── main.js                         # App entry point
+│   ├── styles/
+│   │   ├── main.scss                   # Main styles (800+ lines)
+│   │   └── _ai-chat.scss              # AI chat styles
+│   ├── data/
+│   │   └── defaults.js                 # 43 input field metadata & defaults
+│   ├── engine/
+│   │   ├── heater-engine.js            # Calculation engine
+│   │   ├── formula-specs.js            # 406 formula specifications
+│   │   ├── translator.js               # Excel-to-JS formula translator
+│   │   └── dependency-resolver.js      # Topological sort resolver
+│   ├── components/
+│   │   └── ui-manager.js               # UI rendering & interaction
+│   └── ai/
+│       ├── chat-interface.js           # Chat orchestrator (tool-use loop)
+│       ├── chat-renderer.js            # Message rendering & quick chips
+│       ├── visual-actions.js           # AI cursor & typing animations
+│       ├── analysis-engine.js          # What-if, sensitivity, anomalies
+│       ├── system-prompt.js            # Dynamic system prompt builder
+│       ├── tool-definitions.js         # 7 Claude tool schemas
+│       ├── scenario-presets.js         # 7 predefined scenarios
+│       ├── llm-provider.js             # Provider factory
+│       └── providers/
+│           ├── base-provider.js        # Abstract LLM interface
+│           └── claude-provider.js      # Claude implementation
 ├── tests/
-│   └── fixtures/              # Test data scenarios
+│   ├── accuracy-test.js                # Accuracy validation suite
+│   └── fixtures/                       # 20 test scenarios (JSON)
 └── public/
-    ├── assets/                # Static assets (images, etc.)
-    └── data/                  # JSON data files
+    ├── assets/
+    │   ├── images/                     # EPROM logo, icons
+    │   └── media/                      # Video bg, embers, fire sound
+    └── vendor/                         # Bootstrap, ApexCharts, MetisMenu
 ```
 
-## 🎨 Design System
+## Quick Start
 
-### Color Palette (Dark Industrial Theme)
-- **Primary Background**: `#1a1a2e`
-- **Secondary Background**: `#16213e`
-- **Tertiary Background**: `#0f3460`
-- **Accent Primary**: `#4fc3f7` (Cyan)
-- **Accent Secondary**: `#81c784` (Green)
-- **Text Primary**: `#eaeaea`
-- **Text Secondary**: `#b0bec5`
+### Prerequisites
+- Node.js 18+
+- npm
 
-### Typography
-- **Font Family**: Roboto, system fonts
-- **Base Size**: 16px
-- **Scale**: 0.875rem (small) → 2rem (xxl)
+### Local Development
 
-### Breakpoints
-- **Mobile**: < 768px
-- **Tablet**: 768px - 1024px
-- **Desktop**: > 1024px
-
-## 🧮 Input Parameters (43 Fields)
-
-### 1. Operation Data (6 fields)
-- Fuel Gas Flow, Temperature
-- Air Temperature
-- O₂ Analyzer
-- Stack Temperature
-- Arch Temperature (BWT)
-
-### 2. Fuel Gas Composition (16 fields)
-- C1 (Methane) through C6+ (Hexane+)
-- N₂, H₂, O₂/Argon
-- CO, CO₂, H₂S
-
-### 3. Trends (5 fields)
-- Burner Pressure
-- Draft Pressure
-- Min/Max/Avg Skin/Coils Temperature
-
-### 4. CEMS - Continuous Emission Monitoring (8 fields)
-- Dust, SOₓ, NOₓ, CO Analyzers
-- O₂ Analyzer (Dry)
-- Flue Gas Flow, Pressure, Temperature
-
-### 5. Constants (4 fields)
-- Sea Level Pressure
-- Relative Humidity
-- Altitude
-- Radiation Loss
-
-## 📊 Output Results (406 Calculations)
-
-### Key Performance Indicators (KPIs)
-- **Thermal Efficiency**: % efficiency based on lower heating value
-- **Fuel Efficiency**: % efficiency based on higher heating value
-- **Excess Air**: % excess combustion air
-- **GHG Rate**: Ton CO₂/h greenhouse gas emissions
-
-### Detailed Sections
-1. **Fuel Data**: Molecular weight, heating values, acid dewpoint
-2. **Heater Performance**: Liberated heat, absorbed duty, radiant/convection duty
-3. **Energy Balance**: Heat distribution breakdown
-4. **Emissions**: GHG calculations, CEMS data analysis
-
-## 🤖 AI Chatbot Features (Coming in Weeks 6-8)
-
-### Visual Interactions (Unique Feature!)
-The AI assistant will **visually** interact with the form:
-- **Field Filling**: Character-by-character typing animation (50ms/char)
-- **Cursor Movement**: Smooth cursor animation to target fields (500ms)
-- **Button Clicking**: Visual click effect before actual click (200ms)
-
-### Example Interaction
-```
-User: "Set fuel flow to 850 and stack temp to 240, then calculate"
-
-AI: "I'll set those values for you. Watch as I fill the fields:
-     • Fuel Gas Flow → 850 Nm³/h ✓
-     • Stack Temperature → 240°C ✓
-     • Clicking Calculate...
-
-     [Fields visually fill, then calculate button animates]
-
-     Results ready! Your thermal efficiency is 87.2%"
-```
-
-## 🧪 Testing Strategy
-
-### Accuracy Testing (Target: 99.9%+)
-- 20 test scenarios comparing JS vs Python outputs
-- Tolerance: ±0.01% for all calculations
-- All 406 formulas individually validated
-
-### Cross-Browser Testing
-- Chrome, Firefox, Safari, Edge
-- Desktop + Mobile devices
-- Fallback for older browsers
-
-## 🚀 Deployment Plan
-
-### Proof of Concept (Vercel - Free Tier)
 ```bash
-# Install Vercel CLI
-npm i -g vercel
+# Clone
+git clone https://github.com/Amsamms/heater-effe-html-trial.git
+cd heater-effe-html-trial
+
+# Install
+npm install
+
+# Start dev server
+npm run dev
+```
+
+App runs at `http://localhost:5173`
+
+### With AI Chatbot (requires API key)
+
+```bash
+# Add your Anthropic API key
+echo "ANTHROPIC_API_KEY=sk-ant-..." > .env.local
+
+# Run Vercel dev server (serves /api/chat)
+vercel dev
+
+# In another terminal, run Vite
+npm run dev
+```
+
+### Build for Production
+
+```bash
+npm run build
+npm run preview
+```
+
+## Deployment (Vercel)
+
+```bash
+# Link project
+vercel link
+
+# Add API key
+vercel env add ANTHROPIC_API_KEY
 
 # Deploy
-vercel
-
-# Deploy to production
 vercel --prod
 ```
 
-### Future Production
-- Migrate to company servers
-- Add authentication (company SSO)
-- Self-host AI endpoint (optional)
+## AI Model Configuration
 
-## 📖 Development Timeline
+Default model: **Haiku 4.5** (most cost-effective)
 
-| Week | Phase | Focus |
-|------|-------|-------|
-| **1** (Current) | Setup | Project foundation ✅ |
-| **2-3** | Engine | Port 406 formulas 🔄 |
-| **4-5** | UI | Beautiful interface 📅 |
-| **6-8** | AI | Visual chatbot 📅 |
-| **9** | Polish | Optimization 📅 |
-| **10** | Testing | Validation 📅 |
-| **11** | Deploy | Production 📅 |
+To switch models, click the EPROM logo in the chat panel header **10 times quickly** to reveal a hidden model selector with:
+- Haiku 4.5 (Economy - default)
+- Sonnet 4.5 (Balanced)
+- Opus 4.6 (Premium)
 
-## 📚 References
+Selection persists in localStorage.
 
-### Source Application
-- **Streamlit App**: `/home/amsamms/projects/Heater_effeciency_streamlit/`
-- **Python Model**: `heater_model.py` (406 formulas)
-- **Excel Source**: `Heater Eff Ahmed Adel rev03.xlsx`
+## Accuracy
 
-### Design Assets
-- **Template**: Darkone Bootstrap 5 (Envato Elements)
-- **Images**: Industrial heater/furnace imagery (Envato)
+Validated against the original Python/Excel calculator across 20 diverse scenarios:
 
-## 👨‍💻 Author
+| Metric | Result |
+|--------|--------|
+| Scenarios tested | 20 |
+| Pass rate | 100% |
+| Field-level accuracy | 100% |
+| Avg calculation time | 4.8ms |
+
+## Author
 
 **Ahmed Mohamed Sabri**
-- Email: ahmedsabri85@gmail.com
 - GitHub: [@amsamms](https://github.com/amsamms)
+- Company: EPROM - Egyptian Projects Operation & Maintenance
 
-## 📄 License
+## License
 
-MIT License - This is a proof of concept project.
-
-## 🔮 Future Enhancements
-
-After POC success:
-1. Multi-language support (Arabic, English)
-2. Historical data tracking and trending
-3. Comparison with design/baseline values
-4. PDF report generation
-5. Multiple heater configurations
-6. Real-time data integration (SCADA/DCS)
-
----
-
-**Status**: 🟡 Week 1 in progress (70% complete)
-**Next Milestone**: Complete formula porting by Week 3
-**Target**: "Prime Minister worthy" showcase by Week 11
+MIT
