@@ -533,10 +533,16 @@ All systems operational! Ready for next phase.
 ---
 
 **Next Session TODO:**
-1. 🎯 **NEXT SESSION: Week 6-8 - AI Chatbot**
-   - Set up Vercel serverless function
+1. 🔴 **PRIORITY #1: Discuss AI Bot Capabilities in Full Detail**
+   - What can the bot do? What can't it do?
+   - Every feature and interaction must be discussed and agreed upon BEFORE coding
+   - User explicitly requested: "we need to discuss in every detail what AI bot will be capable of doing"
+   - NO coding until full agreement on bot capabilities
+2. 🎯 **THEN: Week 6-8 - AI Chatbot Implementation**
+   - Architecture: Vercel serverless function (proxy for Claude API key)
+   - Set up `/api/chat.js` serverless function
    - Integrate Claude API
-   - Implement visual animation system (AI fills fields, clicks buttons)
+   - Implement agreed-upon bot capabilities
    - Build chat interface with context-aware responses
 
 **Git Status:**
