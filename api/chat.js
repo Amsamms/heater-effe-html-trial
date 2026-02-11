@@ -1,9 +1,13 @@
-import { config } from 'dotenv';
-import { resolve } from 'path';
 import Anthropic from '@anthropic-ai/sdk';
 
-// Load .env.local for local dev (on Vercel, env vars are injected automatically)
-config({ path: resolve(process.cwd(), '.env.local') });
+// Load .env.local for local dev only (on Vercel, env vars are injected automatically)
+try {
+    const { config } = await import('dotenv');
+    const { resolve } = await import('path');
+    config({ path: resolve(process.cwd(), '.env.local') });
+} catch (_) {
+    // dotenv not needed on Vercel
+}
 
 export default async function handler(req, res) {
     // CORS headers for local dev

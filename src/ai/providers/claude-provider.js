@@ -9,7 +9,7 @@ export class ClaudeProvider extends BaseLLMProvider {
     constructor(config = {}) {
         super(config);
         this.endpoint = config.endpoint || '/api/chat';
-        this.defaultModel = config.model || 'claude-sonnet-4-5-20250929';
+        this.defaultModel = config.model || 'claude-haiku-4-5-20251001';
     }
 
     get name() {
