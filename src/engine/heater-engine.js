@@ -156,12 +156,10 @@ export class HeaterEngine {
                             throw new Error(`Invalid translated formula: ${translated}`);
                         }
 
-                        // Evaluate the formula
-                        // Note: Using eval here is safe because:
-                        // 1. Input is from our own formula specs (not user input)
-                        // 2. Translation function sanitizes the formula
-                        // 3. Only has access to v() function and Math object
-                        value = eval(translated);
+                        // Evaluate the formula using Function constructor
+                        // to avoid minification breaking variable references.
+                        // 'v' is the cell reference resolver passed explicitly.
+                        value = new Function('v', 'return (' + translated + ')')(v);
 
                         // Convert empty strings to 0 (Excel behavior in math context)
                         if (value === '' || value === null || value === undefined) {
